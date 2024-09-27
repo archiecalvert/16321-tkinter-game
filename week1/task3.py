@@ -7,7 +7,7 @@ print("The number of words in that sentence is " + str(len(wordList)))
 #creating the reversed sentence section
 reversedSentence = ""
 for i in range(len(wordList)):
-    reversedSentence += wordList[len(wordList) - i - 1] + " "
+    reversedSentence += wordList[-i - 1] + " "
 print(reversedSentence)
 
 #converting to uppercase section
