@@ -1,11 +1,10 @@
-#missing state: red="on", yellow="off", and green="on"
-
 def printState():
-    print("Red Light is " + redLight)
-    print("Yellow Light is " + yellowLight)
-    print("Green Light is " + greenLight)
-
-redLight = "on"
-yellowLight = "off"
-greenLight = "off"
+    print("Red Light: " + redLight)
+    print("Yellow Light: " + yellowLight)
+    print("Green Light: " + greenLight)
+    print("Blinking light: " + blinkingLight)
+redLight = "Pedestrians can cross"
+yellowLight = "Vehicles can move"
+greenLight = "Prepare to stop"
+blinkingLight = "Pedestrians must wait (preparing for vehicles to move)"
 printState()
