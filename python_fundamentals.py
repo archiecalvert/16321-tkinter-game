@@ -263,14 +263,12 @@ if __name__ == '__main__':#(s)
     print("TEST 5: DIGIT COUNT")
     print(my_instance.digits_sum(test))
     print("TEST 6: SPECIFIC CHARACTER")
-    print(my_instance.specific_character(test, 10, 2))
+    print(my_instance.specific_character(test, 85, 1))
     print("TEST 7: WORD DISPLAY")
-    print(my_instance.word_display(test, 5))
+    print(my_instance.word_display(test, 9))
     print("TEST 8: LETTER COUNT")
     leave = ['', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
-    print(my_instance.letter_count(test, leave))
+    print(my_instance.letter_count(test, ["a","b","c"]))
     print("TEST 9: FIND REPLACE")
-    print(my_instance.find_replace(test, "Python", "CSharp")) 
-    
-
+    print(my_instance.find_replace(test, "Python", "Java"))
     pass#(s)
