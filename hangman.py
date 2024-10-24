@@ -28,32 +28,54 @@ def main_game():
     for i in range(len(word)):
         guess += "_ "
     print(f"{word}")
-
     while lives > 0 and not won:
+        
         correct_guess = False
         clear()
+        print(word)
         print(f"Lives remaining: {lives}")
         print(guess)
         character = ""
         print(f"Previous Guesses: {str(previous_guesses).replace("[", "").replace("]", "").replace("'", "")}")
         print()
-        while (character == "" or not (ord(character.lower()) >= 97 and ord(character.lower()) <= 122)) or character in previous_guesses:
-            character = input("Guess a character:   ").lower()
-            if len(character) != 0: character = character[0]
-        previous_guesses.append(character)
+        guess_is_valid = False
+        while not guess_is_valid:
+            temp = ""
+            character = input("Guess a character/phrase:   ").lower()
+            guess_is_valid = True
+            for char in character:
+                if char.isdigit(): 
+                    guess_is_valid = False
+                else:
+                    if char in character:
+                        if not(char in previous_guesses):
+                            temp += char
+                            guess_is_valid = True
+            character = temp
+        for char in character:
+            previous_guesses.append(char)
         broken_down_word = guess.split()
-        position = 0
-        for letter in word:
-            if character == letter:
-                broken_down_word[position] = character
-                correct_guess = True
-            position += 1
+        counted = []
+        invalid_count = 0
+        for char in character:
+            
+            position = 0
+            for letter in word:
+                if char == letter:
+                    broken_down_word[position] = char
+                    correct_guess = True
+                position += 1
+
+            if char not in counted: 
+                if char not in word:
+                    counted.append(char)
+                    invalid_count += 1
         guess = ""
         for letter in broken_down_word:
             guess += letter + " "
-        if not correct_guess:
-            lives -= 1
-        if not guess.__contains__("_"):
+
+        lives -= invalid_count
+        if not guess.__contains__("_") and lives > 0:
             won = True
             
 
