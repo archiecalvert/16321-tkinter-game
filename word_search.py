@@ -91,7 +91,6 @@ def generate_grid(dimension, words_list):
         return new_grid
     for word in words_list:
         grid = place_word(word[0].upper(), grid)
-    return grid
     for r in range(len(grid)):
         for c in range(len(grid)):
             if(grid[r][c] == "_"):
