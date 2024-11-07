@@ -27,7 +27,7 @@ def generate_grid(dimension, words_list):
             offset_X = random.randint(0, dimension - len(word))
             offset_Y = random.randint(0, dimension - len(word))
             reversed = bool(random.randint(0, 1))
-            direction = random.randint(0, 2)
+            direction = random.randint(0, 3)
             #FOR HORIZONTAL WORDS
             if(direction == 0):
                 for r in range(offset_X,len(grid)):
@@ -72,7 +72,10 @@ def generate_grid(dimension, words_list):
                             return new_grid
             #DIAGONAL WORDS 2
             elif(direction == 3):
-                for r in range(offset_X, len(grid) - len(word) - 1):
+                offset_X = random.randint(len(word), dimension - len(word) - 1)
+                offset_Y = random.randint(len(word), dimension - len(word) - 1)
+                for r in range(offset_X, len(grid[0]) - len(word) - 1):
+                    print(r)
                     for c in range(offset_Y, len(grid[0]) - len(word) - 1):
                         valid = True
                         for i in range(0, len(word)):
@@ -88,7 +91,7 @@ def generate_grid(dimension, words_list):
         return new_grid
     for word in words_list:
         grid = place_word(word[0].upper(), grid)
-    
+    return grid
     for r in range(len(grid)):
         for c in range(len(grid)):
             if(grid[r][c] == "_"):
