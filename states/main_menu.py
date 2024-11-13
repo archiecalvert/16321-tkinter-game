@@ -1,3 +1,8 @@
+'''
+filename: main_menu.py
+Archie Calvert - 2024
+'''
+
 from tkinter import Tk, Canvas, PhotoImage
 from PIL import Image, ImageTk
 
@@ -8,7 +13,7 @@ class MainMenu:
         '''This function handles the state swap between the main menu and the main game.'''
         self.canvas.delete("all") #clears the canvas of all objects
         MainGame(self.window, self.canvas)
-
+        
     def __init__(self, window, canvas):
         #Creates the logo image of size 487x300, and places it in image1 on the canvas
         #Makes use of the PIL to resize the image
