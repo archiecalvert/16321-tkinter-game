@@ -1,11 +1,9 @@
 from tkinter import Tk, Canvas, PhotoImage
 from PIL import Image, ImageTk
-
 from states.main_menu import MainMenu
 
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
-
 
 def configure_window():
     ''' Configures the window to be fixed size and non-resizable.'''

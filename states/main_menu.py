@@ -21,7 +21,7 @@ class MainMenu:
         self.window = window
         logo_img = ImageTk.PhotoImage(Image.open("assets/logo.png").resize((487, 300)))
         canvas.create_image(canvas.winfo_reqwidth()/2, 200, image=logo_img, anchor="center")
-        canvas.image1 = logo_img
+        #canvas.image1 = logo_img
 
         #Creates the logo image of size 250x91, and places it in image2 on the canvas
         #Makes use of the PIL to resize the image, and binds left click of the mouse to call "start_game()"
