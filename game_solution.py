@@ -9,7 +9,7 @@ def configure_window():
     ''' Configures the window to be fixed size and non-resizable.'''
     window.resizable(False, False)
     window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
-    window.title("[PLACEHOLDER]")
+    window.title("Mothership")
     
 if __name__ == "__main__":
     window = Tk()

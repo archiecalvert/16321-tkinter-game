@@ -19,17 +19,6 @@ class Mothership():
         
         entity.ignore_enemies = True
         return entity
-    def get_health(self):
-        return self.health
-    def damage(self, amount):
-        self.health -= amount
-        pass
-    def get_width(self):
-        return self.WIDTH
-    def get_height(self):
-        return self.HEIGHT
-    def get_sprite_reference(self):
-        return self.sprite
     def update(self, player_coordinates):
         '''Moves the ship relative to the player coordinates'''
         self.canvas.coords(self.sprite, self.coordinates[0] - player_coordinates[0],

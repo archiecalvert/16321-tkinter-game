@@ -11,10 +11,11 @@ class Bullet:
         return [x/magnitude, y/magnitude]
     def __init__(self, window, canvas, origin, target, speed, size, damage):
         '''Origin and target are in terms of world position, not screen position'''
+        
         self.canvas = canvas
         self.window = window
-        self.WINDOW_HEIGHT = window.winfo_reqheight()
-        self.WINDOW_WIDTH = window.winfo_reqwidth()
+        self.WINDOW_HEIGHT = canvas.winfo_reqheight()
+        self.WINDOW_WIDTH = canvas.winfo_reqwidth()
         self.BULLET_WIDTH = size
         self.BULLET_HEIGHT = size
         self.bullet_speed = speed
@@ -25,9 +26,9 @@ class Bullet:
         self.direction[1] = origin[1] - target[1]
         #normalises the vector so that the magnitude can be constant
         self.direction = self.normalise(self.direction[0], self.direction[1])
-        
-        #Places the bullet in the middle of the screen initially when created
-        self.position = origin
+        #sets the bullets starting position to where it was fired from
+        self.position = origin 
+        #Places the rectangle initially offscreen to avoid visual glitches
         self.sprite = self.canvas.create_rectangle(-self.BULLET_WIDTH, -self.BULLET_HEIGHT, 0, 0, fill="yellow")        
         pass
 

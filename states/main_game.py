@@ -47,7 +47,7 @@ class MainGame:
                 if(self.check_intersecting(enemy_coords, enemy_dimensions, bullet_coords, bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
                     self.bullets.remove(bullet)
-                    enemy.damage(self.player_damage)
+                    enemy.health -= self.player_damage
                     self.score += 100
                     #if the enemys health is negative, it is deleted
                     if(enemy.health < 0):
@@ -70,7 +70,7 @@ class MainGame:
         if(event.char.lower() == "p"):
             self.pause = not self.pause
         if(event.char.lower() == "l"):
-            self.bullets.append(self.enemies[0].shoot_turret(self.player, self.enemies[0].sprite, 15, 30))
+            self.bullets.append(self.enemies[0].shoot_turret(self.player, self.enemies[0].sprite, 35, 20))
         #CHEAT CODES
         if(event.char.lower() == "8"):
             #clears all the bullets
@@ -131,9 +131,8 @@ class MainGame:
             self.player_coordinates = self.player.coordinates
             self.player.update()
             self.update_stars()
-
             self.check_collisions()
-        self.update_entities()
+            self.update_entities()
             
         #Updates the game loop after 1/FPS seconds
         self.window.after(int(1000/self.FPS), self.game_loop)

@@ -3,7 +3,7 @@ filename: main_menu.py
 Archie Calvert - 2024
 '''
 
-from tkinter import Tk, Canvas, PhotoImage
+from tkinter import Tk, Canvas, PhotoImage, Label
 from PIL import Image, ImageTk
 
 from states.main_game import MainGame
@@ -19,9 +19,9 @@ class MainMenu:
         #Makes use of the PIL to resize the image
         self.canvas = canvas
         self.window = window
-        logo_img = ImageTk.PhotoImage(Image.open("assets/logo.png").resize((487, 300)))
+        logo_img = ImageTk.PhotoImage(Image.open("assets/logo.png"))
         canvas.create_image(canvas.winfo_reqwidth()/2, 200, image=logo_img, anchor="center")
-        #canvas.image1 = logo_img
+        canvas.image1 = logo_img
 
         #Creates the logo image and places it in image2 on the canvas
         #Makes use of the PIL to resize the image, and binds left click of the mouse to call "start_game()"
