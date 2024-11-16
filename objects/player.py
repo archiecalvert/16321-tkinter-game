@@ -23,13 +23,13 @@ class Player:
         #using acceleration makes the movement more smoother/fluid
         #movement keys
         if(event.char.lower() == "w"):
-            self.acceleration[1] = -0.5
+            self.acceleration[1] = -1
         if(event.char.lower() == "a"):
-            self.acceleration[0] = -0.5
+            self.acceleration[0] = -1
         if(event.char.lower() == "s"):
-            self.acceleration[1] = 0.5
+            self.acceleration[1] = 1
         if(event.char.lower() == "d"):
-            self.acceleration[0] = 0.5
+            self.acceleration[0] = 1
     def update(self):
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]

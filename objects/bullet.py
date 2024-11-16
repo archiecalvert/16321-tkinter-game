@@ -9,7 +9,7 @@ class Bullet:
         #Avoids division by zero error
         if(magnitude == 0): return [0,0]
         return [x/magnitude, y/magnitude]
-    def __init__(self, window, canvas, origin, target, speed, size, damage):
+    def __init__(self, window, canvas, origin, target, speed, size, damage, colour):
         '''Origin and target are in terms of world position, not screen position'''
         
         self.canvas = canvas
@@ -29,7 +29,7 @@ class Bullet:
         #sets the bullets starting position to where it was fired from
         self.position = origin 
         #Places the rectangle initially offscreen to avoid visual glitches
-        self.sprite = self.canvas.create_rectangle(-self.BULLET_WIDTH, -self.BULLET_HEIGHT, 0, 0, fill="yellow")        
+        self.sprite = self.canvas.create_oval(-self.BULLET_WIDTH, -self.BULLET_HEIGHT, 0, 0, fill=colour)        
         pass
 
     def update(self, player_coordinates):

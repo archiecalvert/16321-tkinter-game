@@ -16,7 +16,15 @@ class Mothership():
         else:
             ship_pos[0] = self.canvas.coords(ship_ref)[2] - 30 + player.coordinates[0]
             ship_pos[1] = self.canvas.coords(ship_ref)[3] + player.coordinates[1]
-        entity = Bullet(self.window, self.canvas,  ship_pos, [player.coordinates[0] + window_width/2, player.coordinates[1] + window_height/2], speed, size, 10)
+        entity = Bullet(self.window,
+                        self.canvas,
+                        ship_pos,
+                        [player.coordinates[0] + window_width/2,
+                         player.coordinates[1] + window_height/2],
+                        speed,
+                        size,
+                        damage=10,
+                        colour="orange")
         
         entity.ignore_enemies = True
         return entity
@@ -33,7 +41,6 @@ class Mothership():
         self.window = window
         self.canvas = canvas
         self.bullet_delay = self.bullet_delay_store = bullet_delay
-        print(self.bullet_delay_store)
         #Places the ship in the middle of the screen horizontally, and at the top of the screen
         self.coordinates = [(self.window.winfo_reqwidth() - self.WIDTH)/2, 0]
         self.health = health

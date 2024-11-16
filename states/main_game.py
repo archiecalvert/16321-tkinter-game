@@ -1,5 +1,6 @@
 from objects.player import Player
 from objects.bullet import Bullet
+from objects.enemy import Enemy
 from objects.mothership import Mothership
 from objects.scoreboard import Scoreboard
 import random
@@ -25,7 +26,8 @@ class MainGame:
         self.player_damage = amount
         self.player_damage_original = amount
     def check_intersecting(self, rectangle_1_coords, rectangle_1_dimensions, rectangle_2_coords, rectangle_2_dimensions):
-        ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on AABB'''
+        ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on AABB.
+            Coordinates are in terms of screen position, not world position'''
         if (rectangle_1_coords[0] < rectangle_2_coords[0] + rectangle_2_dimensions[0] and
             rectangle_1_coords[0] + rectangle_1_dimensions[0] > rectangle_2_coords[0] and
             rectangle_1_coords[1] < rectangle_2_coords[1] + rectangle_2_dimensions[1] and
@@ -38,6 +40,7 @@ class MainGame:
         if(magnitude == 0): return [0,0]
         return [x/magnitude, y/magnitude]
     def check_collisions(self):
+        '''Checks to see if any bullets are colliding with the player or enemies'''
         player_reference = self.canvas.coords(self.player.sprite)
         #Checks to see if each bullet is intersecting an object
         for bullet in self.bullets:
@@ -49,7 +52,8 @@ class MainGame:
                 #AABB Collision system to detect if the rectangles overlap
                 if(self.check_intersecting(enemy_coords, enemy_dimensions, bullet_coords, bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
-                    self.bullets.remove(bullet)
+                    try: self.bullets.remove(bullet)
+                    except: print("List Error")
                     enemy.health -= self.player_damage
                     self.score += 100
                     #if the enemys health is negative, it is deleted
@@ -59,15 +63,19 @@ class MainGame:
                         if(enemy == self.mothership):
                             self.canvas.delete(self.mothership.sprite)
                             self.mothership = None
-
+            if(self.check_intersecting(bullet_coords, bullet_dimensions, [self.WINDOW_WIDTH/2, self.WINDOW_HEIGHT/2], [self.player.PLAYER_WIDTH, self.player.PLAYER_HEIGHT])):
+                if(bullet.ignore_enemies and not self.player.is_invincible):
+                    self.player.health -= bullet.damage
     def shoot_bullet(self, x, y):
         self.bullets.append(Bullet(self.window,
                                    self.canvas,
                                    [self.player.coordinates[0] + self.WINDOW_WIDTH/2, self.player.coordinates[1] + self.WINDOW_HEIGHT/2],
                                    [x + self.player.coordinates[0], y + self.player.coordinates[1]],
-                                   30, 10, 10))
+                                   30, 10, 10,
+                                    colour = "yellow"))
         pass
     def check_player_state():
+        '''Updates the current state of the player'''
         if(self.player.health < 0):
             #WHEN THE PLAYER DIES
             pass
@@ -82,7 +90,10 @@ class MainGame:
         #CHEAT CODES
         if(event.char.lower() == "8"):
             #clears all the bullets
+            for bullet in self.bullets:
+                self.canvas.delete(bullet.sprite)
             self.bullets.clear()
+            
         if(event.char.lower() == "9"):
             #Slowdown mode
             if(self.FPS == 100):
@@ -105,6 +116,7 @@ class MainGame:
             for enemy in self.enemies:
                 self.canvas.delete(enemy.sprite)
             self.enemies.clear()
+            self.mothership = None
             
         #BOSS KEY
         if(event.char.lower() == "b"):
@@ -154,9 +166,13 @@ class MainGame:
                 self.canvas.delete(bullet.sprite)
         for enemy in self.enemies:
             enemy.update(self.player.coordinates)
+            #allows for the enmy to shoot
+            if(enemy is not None and enemy.bullet_delay <= 0 and self.game_state == "in_game"):
+                self.bullets.append(enemy.shoot_turret(self.player, enemy.sprite, 20, 20))
+        #allows for the mothership to shoot
         if(self.mothership is not None and self.mothership.bullet_delay <= 0 and self.game_state == "in_game"):
             self.bullets.append(self.mothership.shoot_turret(self.player, self.mothership.sprite, 35, 20))
-        
+        #when the level is complete (the mothership dies)
         if(self.mothership is None):
             self.reset_game()
             
@@ -168,8 +184,12 @@ class MainGame:
         self.mothership = Mothership(self.window,
                                      self.canvas,
                                      health=100*self.level,
-                                     bullet_delay=int(10/self.level))
+                                     bullet_delay=int(20))
         self.enemies.append(self.mothership)
+        enemy_count = self.level
+        if(enemy_count > 15): enemy_count = 15
+        for i in range(enemy_count):
+            self.enemies.append(Enemy(self.window, self.canvas, 50, 10, [random.randint(-300, 300),self.mothership.coordinates[1]], self.player))
         
     def game_loop(self):
         '''Responsible for updating all game objects in the game. It runs at a fixed framerate stated by the constant "FPS"'''
