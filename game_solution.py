@@ -6,15 +6,37 @@ WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 current_level = None
 def configure_window():
-    ''' Configures the window to be fixed size and non-resizable.'''
+    ''' Configures the window to be fixed size and non-resizable. Also loads in the assets'''
     window.resizable(False, False)
     window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
     window.title("Mothership")
+    #Loads all the assets so they can be used later
+    #GAME ASSETS
+    window.ufo = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((60,60)))
+    window.player_img = ImageTk.PhotoImage(Image.open("assets/player.png").resize((60,60)))
+    window.level_complete_image = ImageTk.PhotoImage(Image.open("assets/level_complete.png").resize((512, 108)))
+    window.mothership_image = ImageTk.PhotoImage(Image.open("assets/mothership.png").resize((32*10, 16*10)))
+    window.game_over_image = ImageTk.PhotoImage(Image.open("assets/game_over.png").resize((512, 200)))
+    #TITLES
+    window.leaderboard_title = ImageTk.PhotoImage(Image.open("assets/leaderboard.png"))
+    
+    #MAIN MENU
+    window.start_btn = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
+    window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))
+    window.how_to_btn = ImageTk.PhotoImage(Image.open("assets/howtobtn.png").resize((125, 45)))
+    window.bindings_btn = ImageTk.PhotoImage(Image.open("assets/bindingsbtn.png").resize((125, 45)))
+    
+    #BOSS KEY ASSET
+    window.boss_key_img = ImageTk.PhotoImage(Image.open("assets/boss_image.png").resize((WINDOW_WIDTH, WINDOW_HEIGHT)))
 
-if __name__ == "__main__":
-    window = Tk()
-    canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
-    canvas.pack()
-    configure_window()
-    state = MainMenu(window, canvas)
-    window.mainloop()
+    #GAME OVER
+    window.continue_btn_img = ImageTk.PhotoImage(Image.open("assets/continuebtn.png").resize((250, 91)))
+
+
+window = Tk()
+canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
+canvas.pack()
+configure_window()
+state = MainMenu(window, canvas)
+window.mainloop()
+    

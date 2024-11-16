@@ -3,6 +3,7 @@ from objects.bullet import Bullet
 from objects.enemy import Enemy
 from objects.mothership import Mothership
 from objects.scoreboard import Scoreboard
+from states.game_over import GameOverMenu
 import random
 import os
 import time
@@ -18,6 +19,7 @@ class MainGame:
     star_coordinates = []
     bullets = []
     pause = False
+    boss_key_state = False
     game_state = "begin"
     player_damage = 10
     #keeps track of the original player damage
@@ -44,6 +46,9 @@ class MainGame:
         player_reference = self.canvas.coords(self.player.sprite)
         #Checks to see if each bullet is intersecting an object
         for bullet in self.bullets:
+            if(bullet is None): 
+                self.bullets.remove(bullet)
+                break
             bullet_dimensions = [bullet.BULLET_WIDTH, bullet.BULLET_HEIGHT]
             bullet_coords = self.canvas.coords(bullet.sprite)
             for enemy in self.enemies:
@@ -74,10 +79,24 @@ class MainGame:
                                    30, 10, 10,
                                     colour = "yellow"))
         pass
-    def check_player_state():
+    def check_player_state(self):
         '''Updates the current state of the player'''
+        if(self.player is None): return
         if(self.player.health < 0):
             #WHEN THE PLAYER DIES
+            self.pause = True
+            self.game_state = "death"
+            name = "Archie"
+            game_over_text = self.canvas.create_image(self.WINDOW_WIDTH/2,
+                                                  self.WINDOW_HEIGHT/2, 
+                                                  image=self.window.game_over_image,
+                                                  anchor="center")
+            self.canvas.update()
+            self.canvas.after(3000, self.canvas.delete(game_over_text))
+            self.canvas.delete("all")
+            self.scoreboard.destroy()
+            GameOverMenu(self.window, self.canvas)
+            
             pass
     def handle_keyboard_input(self, event):
         if(self.player is None): return
@@ -120,8 +139,16 @@ class MainGame:
             
         #BOSS KEY
         if(event.char.lower() == "b"):
-            # ----------TO-DO ADD IMAGE IMPLEMENTATION--------------------------
-            boss_img = ImageTk.PhotoImage(Image.open("assets/boss_img.png").resize((487, 300)))
+            if(self.boss_key_state == False):
+                #when the boss key is toggled on
+                self.boss_key_state = True
+                self.pause = True
+                self.boss_key_image = self.canvas.create_image(0,0, image=self.window.boss_key_img, anchor="nw")
+            else:
+                #when the boss key is toggled off
+                self.pause = True
+                self.boss_key_state = False
+                self.canvas.delete(self.boss_key_image)
 
 
             pass
@@ -141,11 +168,16 @@ class MainGame:
         #WHEN THE LEVEL IS COMPLETE
         self.game_state = "level_success"
         self.pause = True
-        time.sleep(3)
+        level_complete = self.canvas.create_image(self.WINDOW_WIDTH/2,
+                                                  self.WINDOW_HEIGHT/2, 
+                                                  image=self.window.level_complete_image,
+                                                  anchor="center")
+        self.window.update()
+        self.canvas.after(3000, self.canvas.delete(level_complete))
         if(self.scoreboard is not None): self.scoreboard.destroy()
         self.player = None
         self.scoreboard = None
-            
+        
         self.enemies.clear()
         self.bullets.clear()
         self.star_coordinates.clear()
@@ -193,8 +225,8 @@ class MainGame:
         
     def game_loop(self):
         '''Responsible for updating all game objects in the game. It runs at a fixed framerate stated by the constant "FPS"'''
-        if(not self.pause and self.game_state != "level_success"):            
-            self.player_coordinates = self.player.coordinates
+        self.check_player_state()
+        if(not self.pause and (self.game_state != "level_success"or self.game_state != "death")):            
             self.player.update()
             self.update_stars()
             self.check_collisions()
@@ -204,7 +236,8 @@ class MainGame:
                 self.scoreboard.update_values(self.canvas, self.player.health, self.score, self.level)
             
         #Updates the game loop after 1/FPS seconds
-        self.window.after(int((1000)/self.FPS), self.game_loop)
+        #if statement stops updating the object when the player dies
+        if(self.game_state != "death"): self.window.after(int((1000)/self.FPS), self.game_loop)
     def __init__(self, window, canvas, level, current_score):
         self.level = level
         self.score = current_score

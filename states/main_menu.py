@@ -3,17 +3,34 @@ filename: main_menu.py
 Archie Calvert - 2024
 '''
 
-from tkinter import Tk, Canvas, PhotoImage, Label
+from tkinter import Tk, Canvas, PhotoImage, Label, Button
 from PIL import Image, ImageTk
 
+from states.leaderboard import Leaderboard
 from states.main_game import MainGame
 
 class MainMenu:
     def start_game(self, *args):
         '''This function handles the state swap between the main menu and the main game.'''
-        self.canvas.delete("all") #clears the canvas of all objects
+        self.remove_assets()
         MainGame(self.window, self.canvas, 1, 0)
-        
+    def open_leaderboard(self, *args):
+        self.remove_assets()
+        Leaderboard(self.window, self.canvas)
+        pass
+    def open_bindings(self, *args):
+        self.remove_assets()
+        pass
+    def open_how_to(self, *args):
+        self.remove_assets()
+        pass
+    def remove_assets(self):
+        self.start_button.destroy()
+        self.how_to_button.destroy()
+        self.bindings_button.destroy()
+        self.leaderboard_button.destroy()
+        self.canvas.delete("all") #clears the canvas of all objects
+       
     def __init__(self, window, canvas):
         #Button Font - Unispace 36px
         #Creates the logo image of size 487x300, and places it in image1 on the canvas
@@ -25,9 +42,15 @@ class MainMenu:
         canvas.image1 = logo_img
         
         #Makes use of the PIL to resize the image, and binds left click of the mouse to call "start_game()"
-        start_img = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
-        start_btn = canvas.create_image(canvas.winfo_reqwidth()/2, 500, image=start_img, anchor="center")
-        canvas.image2 = start_img
-        canvas.tag_bind(start_btn, "<Button-1>", self.start_game)
+        self.start_button = Button(self.canvas, image=self.window.start_btn, anchor="center", command=self.start_game, borderwidth=0)
+        self.start_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=400)
         
+        self.leaderboard_button = Button(self.canvas, image=self.window.leaderboard_btn_img, borderwidth=0, command=self.open_leaderboard)
+        self.leaderboard_button.place(x=self.canvas.winfo_reqwidth()/2 + 150 + 75 + 12, y=550)
+        
+        self.bindings_button = Button(self.canvas, image=self.window.bindings_btn, borderwidth=0, command = self.open_bindings)
+        self.bindings_button.place(x=self.canvas.winfo_reqwidth()/2 - 400 + 75 -12, y=550)
+        
+        self.how_to_button = Button(self.canvas, image=self.window.how_to_btn, borderwidth=0, command = self.open_how_to)
+        self.how_to_button.place(x=self.canvas.winfo_reqwidth()/2 - 62, y=550)
         pass

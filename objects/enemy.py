@@ -3,7 +3,7 @@ from tkinter import Tk, Canvas, PhotoImage
 from PIL import Image, ImageTk
 from objects.bullet import Bullet
 class Enemy:
-    MAX_VELOCITY = 7
+    MAX_VELOCITY = 10
     WIDTH = 50
     HEIGHT = 50
     acceleration = [0,0]
@@ -60,9 +60,7 @@ class Enemy:
         self.coordinates[1] += self.velocity[1]
         #Moves the enemy towards the player, and offset by the players coordinates
         self.canvas.coords(self.sprite, self.coordinates[0] - self.player.coordinates[0],
-                           self.coordinates[1] - self.player.coordinates[1],
-                           self.WIDTH + self.coordinates[0] - self.player.coordinates[0],
-                           self.HEIGHT + self.coordinates[1] - self.player.coordinates[1])
+                           self.coordinates[1] - self.player.coordinates[1])
     def update(self, *args):
         self.bullet_delay -= 1
         if(self.bullet_delay < 0):
@@ -77,7 +75,5 @@ class Enemy:
         self.speed = speed
         self.player = player
         self.coordinates = origin
-        '''ufo_img = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((self.WIDTH, self.HEIGHT)))
-        self.sprite = Label
-        start_btn = canvas.create_image(canvas.winfo_reqwidth()/2, 500, image=start_img, anchor="center")'''
-        self.sprite = canvas.create_rectangle(origin[0], origin[1], origin[0] + self.WIDTH, origin[1] + self.HEIGHT, fill="purple")
+        self.sprite = canvas.create_image(origin[0], origin[1], image=self.window.ufo, anchor="center")
+        self.canvas.pack()
