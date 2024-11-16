@@ -11,7 +11,6 @@ class Bullet:
         return [x/magnitude, y/magnitude]
     def __init__(self, window, canvas, origin, target, speed, size, damage, colour):
         '''Origin and target are in terms of world position, not screen position'''
-        
         self.canvas = canvas
         self.window = window
         self.WINDOW_HEIGHT = canvas.winfo_reqheight()
@@ -21,7 +20,7 @@ class Bullet:
         self.bullet_speed = speed
         self.ignore_enemies = False
         self.damage = damage
-        #calculates the relative components of the direction vector
+        #calculates a direction vector between "origin" and "target"
         self.direction[0] = origin[0] - target[0]
         self.direction[1] = origin[1] - target[1]
         #normalises the vector so that the magnitude can be constant
@@ -35,6 +34,7 @@ class Bullet:
     def update(self, player_coordinates):
         self.position[0] -= self.direction[0]*self.bullet_speed
         self.position[1] -= self.direction[1]*self.bullet_speed
+        #offsets the position by the players coordinates
         self.canvas.coords(self.sprite,
                            self.position[0] - player_coordinates[0],
                            self.position[1] - player_coordinates[1],

@@ -28,7 +28,7 @@ class MainGame:
         self.player_damage = amount
         self.player_damage_original = amount
     def check_intersecting(self, rectangle_1_coords, rectangle_1_dimensions, rectangle_2_coords, rectangle_2_dimensions):
-        ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on AABB.
+        ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on the AABB method.
             Coordinates are in terms of screen position, not world position'''
         if (rectangle_1_coords[0] < rectangle_2_coords[0] + rectangle_2_dimensions[0] and
             rectangle_1_coords[0] + rectangle_1_dimensions[0] > rectangle_2_coords[0] and
@@ -58,7 +58,7 @@ class MainGame:
                 if(self.check_intersecting(enemy_coords, enemy_dimensions, bullet_coords, bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
                     try: self.bullets.remove(bullet)
-                    except: print("List Error")
+                    except: pass
                     enemy.health -= self.player_damage
                     self.score += 100
                     #if the enemys health is negative, it is deleted
@@ -68,10 +68,12 @@ class MainGame:
                         if(enemy == self.mothership):
                             self.canvas.delete(self.mothership.sprite)
                             self.mothership = None
+            #Checks to see if enemy bullets are colliding with the player
             if(self.check_intersecting(bullet_coords, bullet_dimensions, [self.WINDOW_WIDTH/2, self.WINDOW_HEIGHT/2], [self.player.PLAYER_WIDTH, self.player.PLAYER_HEIGHT])):
                 if(bullet.ignore_enemies and not self.player.is_invincible):
                     self.player.health -= bullet.damage
     def shoot_bullet(self, x, y):
+        '''Shoots a bullet from the players position(centre screen), and fires it towards the world position of (x,y) where x,y are screen coodinates'''
         self.bullets.append(Bullet(self.window,
                                    self.canvas,
                                    [self.player.coordinates[0] + self.WINDOW_WIDTH/2, self.player.coordinates[1] + self.WINDOW_HEIGHT/2],
@@ -86,17 +88,16 @@ class MainGame:
             #WHEN THE PLAYER DIES
             self.pause = True
             self.game_state = "death"
-            name = "Archie"
             game_over_text = self.canvas.create_image(self.WINDOW_WIDTH/2,
                                                   self.WINDOW_HEIGHT/2, 
                                                   image=self.window.game_over_image,
                                                   anchor="center")
             self.canvas.update()
+            #Waits 3 seconds with the game over text, then continues
             self.canvas.after(3000, self.canvas.delete(game_over_text))
             self.canvas.delete("all")
             self.scoreboard.destroy()
-            GameOverMenu(self.window, self.canvas)
-            
+            GameOverMenu(self.window, self.canvas, self.score, self.level)
             pass
     def handle_keyboard_input(self, event):
         if(self.player is None): return
@@ -104,15 +105,12 @@ class MainGame:
         self.player.move_player(event)      
         if(event.char.lower() == "p"):
             self.pause = not self.pause
-        if(event.char.lower() == "l"):
-            self.bullets.append(self.mothership.shoot_turret(self.player, self.mothership.sprite, 35, 20))
         #CHEAT CODES
         if(event.char.lower() == "8"):
             #clears all the bullets
             for bullet in self.bullets:
                 self.canvas.delete(bullet.sprite)
             self.bullets.clear()
-            
         if(event.char.lower() == "9"):
             #Slowdown mode
             if(self.FPS == 100):
@@ -149,9 +147,6 @@ class MainGame:
                 self.pause = True
                 self.boss_key_state = False
                 self.canvas.delete(self.boss_key_image)
-
-
-            pass
     def handle_mouse_input(self, event):
         #Detects if the left mouse button is pressed
         if(not self.pause):
@@ -173,23 +168,23 @@ class MainGame:
                                                   image=self.window.level_complete_image,
                                                   anchor="center")
         self.window.update()
+        #Shows the level complete text for 3 seconds, then continues
         self.canvas.after(3000, self.canvas.delete(level_complete))
         if(self.scoreboard is not None): self.scoreboard.destroy()
         self.player = None
         self.scoreboard = None
-        
         self.enemies.clear()
         self.bullets.clear()
         self.star_coordinates.clear()
         self.stars.clear()
         self.canvas.delete("all")
-        print(self.score)
         MainGame(self.window, self.canvas, self.level + 1, self.score)
     def update_entities(self):
         if(self.mothership is not None): self.mothership.update(self.player.coordinates)
         #Deletes bullets that are off screen to improve performance
         for bullet in self.bullets:
             bullet.update(self.player.coordinates)
+            #checks the bounds of the screen
             if(self.canvas.coords(bullet.sprite)[0] < -self.WINDOW_WIDTH
                or self.canvas.coords(bullet.sprite)[0] > self.WINDOW_WIDTH
                or self.canvas.coords(bullet.sprite)[1] < -self.WINDOW_HEIGHT
@@ -230,11 +225,9 @@ class MainGame:
             self.player.update()
             self.update_stars()
             self.check_collisions()
-
             self.update_entities()
             if(self.scoreboard is not None): 
                 self.scoreboard.update_values(self.canvas, self.player.health, self.score, self.level)
-            
         #Updates the game loop after 1/FPS seconds
         #if statement stops updating the object when the player dies
         if(self.game_state != "death"): self.window.after(int((1000)/self.FPS), self.game_loop)
@@ -253,7 +246,6 @@ class MainGame:
             self.stars.append(self.canvas.create_oval(x, y, x+5, y+5, fill="white"))
             #keeps track of the initial position to allow for them to be offset
             self.star_coordinates.append([x, y])
-        
         self.create_entities()
         self.scoreboard = Scoreboard(self.canvas, self.player.health, self.score, self.level)
         self.window.bind("<Key>", self.handle_keyboard_input)

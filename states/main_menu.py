@@ -15,13 +15,16 @@ class MainMenu:
         self.remove_assets()
         MainGame(self.window, self.canvas, 1, 0)
     def open_leaderboard(self, *args):
+        '''This function opens the leaderboard state and clears the screen'''
         self.remove_assets()
         Leaderboard(self.window, self.canvas)
         pass
     def open_bindings(self, *args):
+        '''This function opens the binding menu and clears the screen'''
         self.remove_assets()
         pass
     def open_how_to(self, *args):
+        '''This function opens the "how to" menu and clears the screen'''
         self.remove_assets()
         pass
     def remove_assets(self):
@@ -45,12 +48,15 @@ class MainMenu:
         self.start_button = Button(self.canvas, image=self.window.start_btn, anchor="center", command=self.start_game, borderwidth=0)
         self.start_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=400)
         
+        #Leaderboard button variables
         self.leaderboard_button = Button(self.canvas, image=self.window.leaderboard_btn_img, borderwidth=0, command=self.open_leaderboard)
         self.leaderboard_button.place(x=self.canvas.winfo_reqwidth()/2 + 150 + 75 + 12, y=550)
         
+        #bindings menu button variables
         self.bindings_button = Button(self.canvas, image=self.window.bindings_btn, borderwidth=0, command = self.open_bindings)
         self.bindings_button.place(x=self.canvas.winfo_reqwidth()/2 - 400 + 75 -12, y=550)
         
+        #how to menu button variables
         self.how_to_button = Button(self.canvas, image=self.window.how_to_btn, borderwidth=0, command = self.open_how_to)
         self.how_to_button.place(x=self.canvas.winfo_reqwidth()/2 - 62, y=550)
         pass

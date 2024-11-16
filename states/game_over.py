@@ -1,14 +1,17 @@
-from tkinter import Entry, Label
+from tkinter import Entry, Label, Button
 class GameOverMenu:
     def write_data(self):
-        if(self.name.get() == ""): return
+        '''Writes the users data to the "leaderboard.txt data file if the name is entered'''
+        if(self.name_input.get() == ""): return
         leaderboard_file = open("data/leaderboard.txt", "a")
-        leaderboard_file.write(f"{self.name.get()}, {self.level}, {self.score}\n")
+        leaderboard_file.write(f"{self.name_input.get()}, {self.level}, {self.score}\n")
         leaderboard_file.close()
         print("Written to file")
-    def __init__(self, window, canvas):
+    def __init__(self, window, canvas, score, level):
         self.canvas = canvas
         self.window = window
+        self.score = score
+        self.level = level
         self.name = ""
         self.name_input = Entry(canvas,
                                 textvariable=self.name,
@@ -24,8 +27,8 @@ class GameOverMenu:
                                 bg="black",
                                 borderwidth=0,
                                 font=("Arial", 30, "bold"))
-        self.name_title.place(x=self.canvas.winfo_reqwidth()/2 - 15, y = 150, anchor="center")
-        self.name_input.place(x=self.canvas.winfo_reqwidth()/2 - 120, y=200)
-        self.continue_button = Button(canvas, image = self.window.continue_btn_img)
+        self.name_title.place(x=self.canvas.winfo_reqwidth()/2 - 13, y = 150, anchor="center")
+        self.name_input.place(x=self.canvas.winfo_reqwidth()/2 - 117, y=200)
+        self.continue_button = Button(canvas, image = self.window.continue_btn_img, command = self.write_data)
         self.continue_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=400)
         pass
