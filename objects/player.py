@@ -7,7 +7,7 @@ class Player:
     PLAYER_WIDTH = 20
     PLAYER_HEIGHT = 20    
     health = 100
-    is_invinvible = False
+    is_invincible = False
     #Movement variables
     velocity = [0,0]
     acceleration = [0,0]

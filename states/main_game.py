@@ -1,8 +1,10 @@
 from objects.player import Player
 from objects.bullet import Bullet
 from objects.mothership import Mothership
+from objects.scoreboard import Scoreboard
 import random
 import os
+import time
 class MainGame:
     FPS = 100
     STAR_COUNT = 1000
@@ -15,6 +17,7 @@ class MainGame:
     star_coordinates = []
     bullets = []
     pause = False
+    game_state = "begin"
     player_damage = 10
     #keeps track of the original player damage
     player_damage_original = player_damage
@@ -53,24 +56,29 @@ class MainGame:
                     if(enemy.health < 0):
                         self.enemies.remove(enemy)
                         self.canvas.delete(enemy.sprite)
+                        if(enemy == self.mothership):
+                            self.canvas.delete(self.mothership.sprite)
+                            self.mothership = None
 
     def shoot_bullet(self, x, y):
         self.bullets.append(Bullet(self.window,
                                    self.canvas,
-                                   [self.player_coordinates[0] + self.WINDOW_WIDTH/2, self.player_coordinates[1] + self.WINDOW_HEIGHT/2],
-                                   [x + self.player_coordinates[0], y + self.player_coordinates[1]],
+                                   [self.player.coordinates[0] + self.WINDOW_WIDTH/2, self.player.coordinates[1] + self.WINDOW_HEIGHT/2],
+                                   [x + self.player.coordinates[0], y + self.player.coordinates[1]],
                                    30, 10, 10))
         pass
     def check_player_state():
         if(self.player.health < 0):
             #WHEN THE PLAYER DIES
             pass
-    def handle_keyboard_input(self, event):  
+    def handle_keyboard_input(self, event):
+        if(self.player is None): return
+        self.game_state = "in_game"
         self.player.move_player(event)      
         if(event.char.lower() == "p"):
             self.pause = not self.pause
         if(event.char.lower() == "l"):
-            self.bullets.append(self.enemies[0].shoot_turret(self.player, self.enemies[0].sprite, 35, 20))
+            self.bullets.append(self.mothership.shoot_turret(self.player, self.mothership.sprite, 35, 20))
         #CHEAT CODES
         if(event.char.lower() == "8"):
             #clears all the bullets
@@ -115,30 +123,71 @@ class MainGame:
         count = 0
         for star in self.stars:
             #places the star at its initial position, and then offsets by the player position
-            self.canvas.coords(star, self.star_coordinates[count][0] - self.player_coordinates[0], -self.player_coordinates[1] + self.star_coordinates[count][1], -self.player_coordinates[0] + 5 + self.star_coordinates[count][0], -self.player_coordinates[1] + 5 + self.star_coordinates[count][1])
+            self.canvas.coords(star, self.star_coordinates[count][0] - self.player.coordinates[0], -self.player.coordinates[1] + self.star_coordinates[count][1], -self.player.coordinates[0] + 5 + self.star_coordinates[count][0], -self.player.coordinates[1] + 5 + self.star_coordinates[count][1])
             count +=1 
-                
-    def update_entities(self):
-        for bullet in self.bullets:
-            bullet.update(self.player_coordinates)
-        for enemy in self.enemies:
-            enemy.update(self.player_coordinates)
+    def reset_game(self):
+        #WHEN THE LEVEL IS COMPLETE
+        self.game_state = "level_success"
+        self.pause = True
+        time.sleep(3)
+        if(self.scoreboard is not None): self.scoreboard.destroy()
+        self.player = None
+        self.scoreboard = None
             
+        self.enemies.clear()
+        self.bullets.clear()
+        self.star_coordinates.clear()
+        self.stars.clear()
+        self.canvas.delete("all")
+        print(self.score)
+        MainGame(self.window, self.canvas, self.level + 1, self.score)
+    def update_entities(self):
+        if(self.mothership is not None): self.mothership.update(self.player.coordinates)
+        #Deletes bullets that are off screen to improve performance
+        for bullet in self.bullets:
+            bullet.update(self.player.coordinates)
+            if(self.canvas.coords(bullet.sprite)[0] < -self.WINDOW_WIDTH
+               or self.canvas.coords(bullet.sprite)[0] > self.WINDOW_WIDTH
+               or self.canvas.coords(bullet.sprite)[1] < -self.WINDOW_HEIGHT
+               or self.canvas.coords(bullet.sprite)[1] > self.WINDOW_HEIGHT):
+                self.bullets.remove(bullet)
+                self.canvas.delete(bullet.sprite)
+        for enemy in self.enemies:
+            enemy.update(self.player.coordinates)
+        if(self.mothership is not None and self.mothership.bullet_delay <= 0 and self.game_state == "in_game"):
+            self.bullets.append(self.mothership.shoot_turret(self.player, self.mothership.sprite, 35, 20))
+        
+        if(self.mothership is None):
+            self.reset_game()
+            
+    def create_entities(self):
+        self.player = Player(self.window, self.canvas, 3)
+        self.player.coordinates = [0,0]
+        self.player.acceleration = [0,0]
+        self.player.velocity = [0,0]
+        self.mothership = Mothership(self.window,
+                                     self.canvas,
+                                     health=100*self.level,
+                                     bullet_delay=int(10/self.level))
+        self.enemies.append(self.mothership)
+        
     def game_loop(self):
         '''Responsible for updating all game objects in the game. It runs at a fixed framerate stated by the constant "FPS"'''
-        if(not self.pause):
-            #os.system("cls")
+        if(not self.pause and self.game_state != "level_success"):            
             self.player_coordinates = self.player.coordinates
             self.player.update()
             self.update_stars()
             self.check_collisions()
+
             self.update_entities()
+            if(self.scoreboard is not None): 
+                self.scoreboard.update_values(self.canvas, self.player.health, self.score, self.level)
             
         #Updates the game loop after 1/FPS seconds
-        self.window.after(int(1000/self.FPS), self.game_loop)
+        self.window.after(int((1000)/self.FPS), self.game_loop)
     def __init__(self, window, canvas, level, current_score):
         self.level = level
-        self.current_score = current_score
+        self.score = current_score
         self.WINDOW_WIDTH = canvas.winfo_reqwidth()
         self.WINDOW_HEIGHT = canvas.winfo_reqheight()
         self.window = window
@@ -151,9 +200,9 @@ class MainGame:
             self.stars.append(self.canvas.create_oval(x, y, x+5, y+5, fill="white"))
             #keeps track of the initial position to allow for them to be offset
             self.star_coordinates.append([x, y])
-        self.player = Player(self.window, self.canvas, 3)
-        #creates the initial mothership
-        self.enemies.append(Mothership(self.window, self.canvas))
+        
+        self.create_entities()
+        self.scoreboard = Scoreboard(self.canvas, self.player.health, self.score, self.level)
         self.window.bind("<Key>", self.handle_keyboard_input)
         self.window.bind("<Button>", self.handle_mouse_input)
         self.game_loop()
