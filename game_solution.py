@@ -19,7 +19,7 @@ def configure_window():
     window.game_over_image = ImageTk.PhotoImage(Image.open("assets/game_over.png").resize((512, 200)))
     #TITLES
     window.leaderboard_title = ImageTk.PhotoImage(Image.open("assets/leaderboard.png"))
-    
+    window.paused_title = ImageTk.PhotoImage(Image.open("assets/paused.png").resize((512, 176)))
     #MAIN MENU
     window.start_btn = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
     window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))
@@ -37,6 +37,6 @@ window = Tk()
 canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
 canvas.pack()
 configure_window()
-state = MainMenu(window, canvas)
+MainMenu(window, canvas)
 window.mainloop()
     

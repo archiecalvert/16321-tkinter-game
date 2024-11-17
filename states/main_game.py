@@ -24,6 +24,14 @@ class MainGame:
     player_damage = 10
     #keeps track of the original player damage
     player_damage_original = player_damage
+    def toggle_pause_graphics(self):
+        if(self.pause):
+            self.pause_title = self.canvas.create_image(self.WINDOW_WIDTH/2,
+                                                        200,
+                                                        image=self.window.paused_title,
+                                                        anchor="center")
+        else:
+            self.canvas.delete(self.pause_title)
     def set_player_damage(self, amount):
         self.player_damage = amount
         self.player_damage_original = amount
@@ -55,7 +63,10 @@ class MainGame:
                 enemy_dimensions = [enemy.WIDTH, enemy.HEIGHT]
                 enemy_coords = self.canvas.coords(enemy.sprite)
                 #AABB Collision system to detect if the rectangles overlap
-                if(self.check_intersecting(enemy_coords, enemy_dimensions, bullet_coords, bullet_dimensions) and not bullet.ignore_enemies):
+                if(self.check_intersecting(enemy_coords,
+                                           enemy_dimensions,
+                                           bullet_coords,
+                                           bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
                     try: self.bullets.remove(bullet)
                     except: pass
@@ -69,7 +80,10 @@ class MainGame:
                             self.canvas.delete(self.mothership.sprite)
                             self.mothership = None
             #Checks to see if enemy bullets are colliding with the player
-            if(self.check_intersecting(bullet_coords, bullet_dimensions, [self.WINDOW_WIDTH/2, self.WINDOW_HEIGHT/2], [self.player.PLAYER_WIDTH, self.player.PLAYER_HEIGHT])):
+            if(self.check_intersecting(bullet_coords,
+                                       bullet_dimensions,
+                                       [self.WINDOW_WIDTH/2, self.WINDOW_HEIGHT/2],
+                                       [self.player.PLAYER_WIDTH, self.player.PLAYER_HEIGHT])):
                 if(bullet.ignore_enemies and not self.player.is_invincible):
                     self.player.health -= bullet.damage
     def shoot_bullet(self, x, y):
@@ -94,7 +108,8 @@ class MainGame:
                                                   anchor="center")
             self.canvas.update()
             #Waits 3 seconds with the game over text, then continues
-            self.canvas.after(3000, self.canvas.delete(game_over_text))
+            time.sleep(3)
+            self.canvas.delete(game_over_text)
             self.canvas.delete("all")
             self.scoreboard.destroy()
             GameOverMenu(self.window, self.canvas, self.score, self.level)
@@ -105,6 +120,7 @@ class MainGame:
         self.player.move_player(event)      
         if(event.char.lower() == "p"):
             self.pause = not self.pause
+            self.toggle_pause_graphics()
         #CHEAT CODES
         if(event.char.lower() == "8"):
             #clears all the bullets
@@ -157,7 +173,11 @@ class MainGame:
         count = 0
         for star in self.stars:
             #places the star at its initial position, and then offsets by the player position
-            self.canvas.coords(star, self.star_coordinates[count][0] - self.player.coordinates[0], -self.player.coordinates[1] + self.star_coordinates[count][1], -self.player.coordinates[0] + 5 + self.star_coordinates[count][0], -self.player.coordinates[1] + 5 + self.star_coordinates[count][1])
+            self.canvas.coords(star,
+                               self.star_coordinates[count][0] - self.player.coordinates[0],
+                               -self.player.coordinates[1] + self.star_coordinates[count][1],
+                               -self.player.coordinates[0] + 5 + self.star_coordinates[count][0],
+                               -self.player.coordinates[1] + 5 + self.star_coordinates[count][1])
             count +=1 
     def reset_game(self):
         #WHEN THE LEVEL IS COMPLETE
@@ -177,6 +197,7 @@ class MainGame:
         self.bullets.clear()
         self.star_coordinates.clear()
         self.stars.clear()
+        self.mothership = None
         self.canvas.delete("all")
         MainGame(self.window, self.canvas, self.level + 1, self.score)
     def update_entities(self):
@@ -208,6 +229,8 @@ class MainGame:
         self.player.coordinates = [0,0]
         self.player.acceleration = [0,0]
         self.player.velocity = [0,0]
+        self.enemies = []
+        self.bullets = []
         self.mothership = Mothership(self.window,
                                      self.canvas,
                                      health=100*self.level,
@@ -238,6 +261,8 @@ class MainGame:
         self.WINDOW_HEIGHT = canvas.winfo_reqheight()
         self.window = window
         self.canvas = canvas
+        self.canvas.delete("all")
+        
         #Creates stars and distributes them randomly on screen
         for i in range(self.STAR_COUNT):
             x = random.randint(-self.WINDOW_WIDTH * 4, self.WINDOW_WIDTH * 4)

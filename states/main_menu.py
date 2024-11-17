@@ -6,16 +6,18 @@ Archie Calvert - 2024
 from tkinter import Tk, Canvas, PhotoImage, Label, Button
 from PIL import Image, ImageTk
 
-from states.leaderboard import Leaderboard
-from states.main_game import MainGame
+
+
 
 class MainMenu:
     def start_game(self, *args):
         '''This function handles the state swap between the main menu and the main game.'''
+        from states.main_game import MainGame
         self.remove_assets()
         MainGame(self.window, self.canvas, 1, 0)
     def open_leaderboard(self, *args):
         '''This function opens the leaderboard state and clears the screen'''
+        from states.leaderboard import Leaderboard
         self.remove_assets()
         Leaderboard(self.window, self.canvas)
         pass
