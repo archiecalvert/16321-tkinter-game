@@ -4,6 +4,8 @@ Archie Calvert - 2024
 '''
 from tkinter import Tk, Canvas, PhotoImage, Label, Button
 from PIL import Image, ImageTk
+
+
 class MainMenu:
     def start_game(self, *args):
         '''This function handles the state swap between the main menu and the main game.'''
@@ -19,6 +21,8 @@ class MainMenu:
     def open_bindings(self, *args):
         '''This function opens the binding menu and clears the screen'''
         self.remove_assets()
+        from states.bindings import BindingsMenu
+        BindingsMenu(self.window, self.canvas)
         pass
     def open_how_to(self, *args):
         '''This function opens the "how to" menu and clears the screen'''

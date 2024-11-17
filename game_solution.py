@@ -21,6 +21,7 @@ def configure_window():
     window.leaderboard_title = ImageTk.PhotoImage(Image.open("assets/leaderboard.png"))
     window.paused_title = ImageTk.PhotoImage(Image.open("assets/paused.png").resize((512, 176)))
     window.how_to_title = ImageTk.PhotoImage(Image.open("assets/howtotitle.png").resize((512, 125)))
+    window.bindings_title = ImageTk.PhotoImage(Image.open("assets/bindingstitle.png").resize((512, 148)))
     #MAIN MENU
     window.start_btn = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
     window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))

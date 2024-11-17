@@ -12,6 +12,18 @@ class Player:
     velocity = [0,0]
     acceleration = [0,0]
     coordinates = [0,0]
+    def get_bindings(self):
+        bindings_file = open("data/bindings.txt", "r")
+        data = []
+        for line in bindings_file:
+            data.append(line.strip())
+        bindings_file.close()
+        self.up_key = data[0]
+        self.down_key = data[1]
+        self.left_key = data[2]
+        self.right_key = data[3]
+        return data
+        
     def get_position(self):
         return self.coordinates
     def normalise(self, x, y):
@@ -22,13 +34,17 @@ class Player:
     def move_player(self, event):
         #using acceleration makes the movement more smoother/fluid
         #movement keys
-        if(event.char.lower() == "w"):
+        if(event.char.lower() == self.up_key or
+           event.keysym.lower() == self.up_key):
             self.acceleration[1] = -1
-        if(event.char.lower() == "a"):
+        if(event.char.lower() == self.left_key or
+           event.keysym.lower() == self.left_key):
             self.acceleration[0] = -1
-        if(event.char.lower() == "s"):
+        if(event.char.lower() == self.down_key or
+           event.keysym.lower() == self.down_key):
             self.acceleration[1] = 1
-        if(event.char.lower() == "d"):
+        if(event.char.lower() == self.right_key or
+           event.keysym.lower() == self.right_key):
             self.acceleration[0] = 1
     def update(self):
         self.velocity[0] += self.acceleration[0]
@@ -47,7 +63,7 @@ class Player:
         self.window = window
         self.canvas = canvas
         self.lives = lives
-        
+        self.get_bindings()
         y = self.canvas.winfo_reqheight() - 50
         #creates a player rectangle at the center of the screen
         self.sprite = canvas.create_image((self.canvas.winfo_reqwidth())/2,

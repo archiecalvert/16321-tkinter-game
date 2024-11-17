@@ -25,6 +25,16 @@ class MainGame:
     player_damage = 10
     #keeps track of the original player damage
     player_damage_original = player_damage
+    def get_mouse_binds(self):
+        bindings_file = open("data/bindings.txt", "r")
+        data = []
+        for line in bindings_file:
+            data.append(line.strip())
+        bindings_file.close()
+        if(data[4] == "left"):
+            self.shoot_bind = 1
+        else:
+            self.shoot_bind = 3
     def quit_to_menu(self):
         self.game_state = "death"
         if(self.scoreboard is not None): self.scoreboard.destroy()
@@ -39,6 +49,8 @@ class MainGame:
         self.stars.clear()
         self.mothership = None
         self.canvas.delete("all")
+        self.window.unbind("<Key>")
+        self.window.unbind("<Button>")
         from states.main_menu import MainMenu
         MainMenu(self.window, self.canvas)
     def write_save(self):
@@ -141,6 +153,8 @@ class MainGame:
                                                   anchor="center")
             self.canvas.update()
             #Waits 3 seconds with the game over text, then continues
+            self.window.unbind("<Key>")
+            self.window.unbind("<Button>")
             time.sleep(3)
             self.canvas.delete(game_over_text)
             self.canvas.delete("all")
@@ -148,6 +162,7 @@ class MainGame:
             GameOverMenu(self.window, self.canvas, self.score, self.level)
             pass
     def handle_keyboard_input(self, event):
+        print(event)
         if(self.player is None or self.game_state == "death"): return
         self.game_state = "in_game"
         self.player.move_player(event)      
@@ -197,9 +212,10 @@ class MainGame:
                 self.boss_key_state = False
                 self.canvas.delete(self.boss_key_image)
     def handle_mouse_input(self, event):
+        print(event)
         #Detects if the left mouse button is pressed
         if(not self.pause):
-            if(event.num == 1):
+            if(event.num == self.shoot_bind):
                 self.shoot_bullet(event.x, event.y)
     
     def update_stars(self):
@@ -296,7 +312,7 @@ class MainGame:
         self.window = window
         self.canvas = canvas
         self.canvas.delete("all")
-        
+        self.get_mouse_binds()
         #Creates stars and distributes them randomly on screen
         for i in range(self.STAR_COUNT):
             x = random.randint(-self.WINDOW_WIDTH * 4, self.WINDOW_WIDTH * 4)
