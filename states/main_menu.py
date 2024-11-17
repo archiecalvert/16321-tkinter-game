@@ -23,6 +23,8 @@ class MainMenu:
     def open_how_to(self, *args):
         '''This function opens the "how to" menu and clears the screen'''
         self.remove_assets()
+        from states.how_to import HowToMenu
+        HowToMenu(self.window, self.canvas)
         pass
     def load_save(self, *args):
         '''This function loads a save game from "data/save.txt"'''

@@ -38,7 +38,9 @@ def configure_window():
     #GAME OVER
     window.continue_btn_img = ImageTk.PhotoImage(Image.open("assets/continuebtn.png").resize((250, 91)))
 
-
+    #HOW TO ASSETS
+    window.mothership_how_to = ImageTk.PhotoImage(Image.open("assets/mothership.png").resize((32*6, 16*6)))
+    window.enemy_how_to = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((16*6, 16*6)))
 window = Tk()
 canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
 canvas.pack()
