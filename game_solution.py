@@ -26,6 +26,7 @@ def configure_window():
     window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))
     window.how_to_btn = ImageTk.PhotoImage(Image.open("assets/howtobtn.png").resize((125, 45)))
     window.bindings_btn = ImageTk.PhotoImage(Image.open("assets/bindingsbtn.png").resize((125, 45)))
+    window.load_save_btn_img = ImageTk.PhotoImage(Image.open("assets/loadbtn.png").resize((125, 45)))
     
     #PAUSE MENU
     window.save_btn_img = ImageTk.PhotoImage(Image.open("assets/savebtn.png").resize((250, 91)))

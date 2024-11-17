@@ -14,7 +14,7 @@ class MainGame:
     STAR_SPEED = 2
     MAX_PLAYER_VELOCITY = 10
     score = 0
-    
+    count = 0
     enemies = []
     stars = []
     star_coordinates = []
@@ -26,15 +26,19 @@ class MainGame:
     #keeps track of the original player damage
     player_damage_original = player_damage
     def quit_to_menu(self):
-        self.canvas.delete("all")
-        self.scoreboard.destroy()
-        self.pause = False
-        self.bullets = []
-        self.enemies = []
-        self.player = None
-        self.mothership = None
-        self.toggle_pause_graphics()
         self.game_state = "death"
+        if(self.scoreboard is not None): self.scoreboard.destroy()
+        self.pause = True
+        self.main_menu_button.destroy()
+        self.save_button.destroy()
+        self.player = None
+        self.scoreboard = None
+        self.enemies.clear()
+        self.bullets.clear()
+        self.star_coordinates.clear()
+        self.stars.clear()
+        self.mothership = None
+        self.canvas.delete("all")
         from states.main_menu import MainMenu
         MainMenu(self.window, self.canvas)
     def write_save(self):
@@ -45,6 +49,7 @@ class MainGame:
         self.write_save()
         self.quit_to_menu()
     def toggle_pause_graphics(self):
+        if(self.game_state == "death"): return
         if(self.pause):
             self.pause_title = self.canvas.create_image(self.WINDOW_WIDTH/2,
                                                         200,
@@ -143,7 +148,7 @@ class MainGame:
             GameOverMenu(self.window, self.canvas, self.score, self.level)
             pass
     def handle_keyboard_input(self, event):
-        if(self.player is None): return
+        if(self.player is None or self.game_state == "death"): return
         self.game_state = "in_game"
         self.player.move_player(event)      
         if(event.char.lower() == "p"):
@@ -281,7 +286,8 @@ class MainGame:
                 self.scoreboard.update_values(self.canvas, self.player.health, self.score, self.level)
         #Updates the game loop after 1/FPS seconds
         #if statement stops updating the object when the player dies
-        if(self.game_state != "death"): self.window.after(int((1000)/self.FPS), self.game_loop)
+        if(self.game_state == "death"): return
+        self.window.after(int((1000)/self.FPS), self.game_loop)
     def __init__(self, window, canvas, level, current_score):
         self.level = level
         self.score = current_score

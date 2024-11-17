@@ -24,11 +24,26 @@ class MainMenu:
         '''This function opens the "how to" menu and clears the screen'''
         self.remove_assets()
         pass
+    def load_save(self, *args):
+        '''This function loads a save game from "data/save.txt"'''
+        try:
+            save_file = open("data/save.txt")
+            data = []
+            for line in save_file:
+                data.append(line)
+            save_file.close()
+            data = data[0].split(",")
+            self.remove_assets()
+            from states.main_game import MainGame
+            MainGame(self.window, self.canvas, int(data[0]), int(data[1]))
+        except:
+            print("Error loading save - No save file found.")
     def remove_assets(self):
         self.start_button.destroy()
         self.how_to_button.destroy()
         self.bindings_button.destroy()
         self.leaderboard_button.destroy()
+        self.load_save_button.destroy()
         self.canvas.delete("all") #clears the canvas of all objects
        
     def __init__(self, window, canvas):
@@ -47,13 +62,17 @@ class MainMenu:
         
         #Leaderboard button variables
         self.leaderboard_button = Button(self.canvas, image=self.window.leaderboard_btn_img, borderwidth=0, command=self.open_leaderboard)
-        self.leaderboard_button.place(x=self.canvas.winfo_reqwidth()/2 + 150 + 75 + 12, y=550)
+        self.leaderboard_button.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=550)
         
         #bindings menu button variables
         self.bindings_button = Button(self.canvas, image=self.window.bindings_btn, borderwidth=0, command = self.open_bindings)
-        self.bindings_button.place(x=self.canvas.winfo_reqwidth()/2 - 400 + 75 -12, y=550)
+        self.bindings_button.place(x=self.canvas.winfo_reqwidth()/2 + 25 + 125 + 50, y=550)
         
         #how to menu button variables
         self.how_to_button = Button(self.canvas, image=self.window.how_to_btn, borderwidth=0, command = self.open_how_to)
-        self.how_to_button.place(x=self.canvas.winfo_reqwidth()/2 - 62, y=550)
+        self.how_to_button.place(x=self.canvas.winfo_reqwidth()/2 - 125 - 25, y=550)
+        
+        #load game variables
+        self.load_save_button = Button(self.canvas, image=self.window.load_save_btn_img, borderwidth=0, command = self.load_save)
+        self.load_save_button.place(x=self.canvas.winfo_reqwidth()/2 - 150 - 50 - 125, y=550)
         pass

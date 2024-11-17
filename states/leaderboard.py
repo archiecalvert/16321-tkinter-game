@@ -71,7 +71,7 @@ class Leaderboard:
             #name 
             self.entries.append(Label(self.canvas,
                                       width = 15,
-                                      text = data[i][0],
+                                      text = str(data[i][0]),
                                       fg = "white",
                                       bg = "#303030",
                                       font=("Arial", 20, "bold")))
