@@ -4,6 +4,7 @@ from objects.enemy import Enemy
 from objects.mothership import Mothership
 from objects.scoreboard import Scoreboard
 from states.game_over import GameOverMenu
+from tkinter import Button
 import random
 import os
 import time
@@ -24,14 +25,41 @@ class MainGame:
     player_damage = 10
     #keeps track of the original player damage
     player_damage_original = player_damage
+    def quit_to_menu(self):
+        self.canvas.delete("all")
+        self.scoreboard.destroy()
+        self.pause = False
+        self.bullets = []
+        self.enemies = []
+        self.player = None
+        self.mothership = None
+        self.toggle_pause_graphics()
+        self.game_state = "death"
+        from states.main_menu import MainMenu
+        MainMenu(self.window, self.canvas)
+    def write_save(self):
+        save_file = open("data/save.txt", "w")
+        save_file.write(f"{self.level},{self.score}")
+        save_file.close()
+    def save_and_quit(self):
+        self.write_save()
+        self.quit_to_menu()
     def toggle_pause_graphics(self):
         if(self.pause):
             self.pause_title = self.canvas.create_image(self.WINDOW_WIDTH/2,
                                                         200,
                                                         image=self.window.paused_title,
                                                         anchor="center")
+            self.main_menu_button = Button(self.canvas, image=self.window.main_menu_btn_img, command=self.quit_to_menu)
+            self.main_menu_button.place(x=self.WINDOW_WIDTH/2 + 50, y=400)
+            self.save_button = Button(self.canvas,
+                                      image=self.window.save_btn_img,
+                                      command = self.write_save)
+            self.save_button.place(x=self.WINDOW_WIDTH/2 - 300, y=400)
         else:
             self.canvas.delete(self.pause_title)
+            self.main_menu_button.destroy()
+            self.save_button.destroy()
     def set_player_damage(self, amount):
         self.player_damage = amount
         self.player_damage_original = amount

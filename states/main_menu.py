@@ -2,13 +2,8 @@
 filename: main_menu.py
 Archie Calvert - 2024
 '''
-
 from tkinter import Tk, Canvas, PhotoImage, Label, Button
 from PIL import Image, ImageTk
-
-
-
-
 class MainMenu:
     def start_game(self, *args):
         '''This function handles the state swap between the main menu and the main game.'''

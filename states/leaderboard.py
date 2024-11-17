@@ -1,6 +1,7 @@
 import os
 import sys
-class Leaderboard:    
+from tkinter import Label, Button
+class Leaderboard:
     def load_leaderboard_data(self):
         '''Loads leaderboard data from "leaderboard.txt" and adds it to an array.'''
         loaded_data = []
@@ -12,20 +13,87 @@ class Leaderboard:
         for i in range(len(loaded_data)):
             data.append([loaded_data[i][0], int(loaded_data[i][1]), int(loaded_data[i][2].replace("\n", ""))])
         return data
-    def sort_data(self, data):
-        def second_item(value):
-            return value[1]
-        return data.sort(key=second_item)
-            
+    def return_to_menu(self):
+        '''Removes all leaderboard assets and returns to the main menu.'''
+        self.canvas.delete("all")
+        self.name_title.destroy()
+        self.level_title.destroy()
+        self.score_title.destroy()
+        self.main_menu_button.destroy()
+        
+        from states.main_menu import MainMenu
+        for entry in self.entries:
+            entry.destroy()
+        MainMenu(self.window, self.canvas)
+    
     def __init__(self, window, canvas):
         self.canvas = canvas
         self.window = window
         self.WINDOW_WIDTH = self.canvas.winfo_reqwidth()
         self.WINDOW_HEIGHT = self.canvas.winfo_reqheight()
-        self.title = canvas.create_image(self.WINDOW_WIDTH/2, 200,
+        self.title = canvas.create_image(self.WINDOW_WIDTH/2, 100,
                                          image = self.window.leaderboard_title,
                                           anchor = "center")
+        #background rectangle
+        self.canvas.create_rectangle(150, 190, self.canvas.winfo_reqwidth() - 150, self.canvas.winfo_reqheight() - 150, fill="#202020")
+        
+        self.name_title = Label(self.canvas,
+                                      width = 15,
+                                      text = "Player",
+                                      fg = "white",
+                                      bg = "#202020",
+                                      font=("Arial", 20, "bold"))
+        self.name_title.place(x=225, y=200)
+        
+        self.level_title = Label(self.canvas,
+                                      width = 15,
+                                      text = "Level",
+                                      fg = "white",
+                                      bg = "#202020",
+                                      font=("Arial", 20, "bold"))
+        self.level_title.place(x=525, y=200)
+        
+        self.score_title = Label(self.canvas,
+                                      width = 15,
+                                      text = "Score",
+                                      fg = "white",
+                                      bg = "#202020",
+                                      font=("Arial", 20, "bold"))
+        self.score_title.place(x=825, y=200)
         data = self.load_leaderboard_data()
+        self.entries = []
+        #limits the leaderboard to the top 10 players
+        if(len(data) > 10):
+            entries_length = 10
+        else:
+            entries_length = len(data)
+        for i in range(entries_length):
+            #name 
+            self.entries.append(Label(self.canvas,
+                                      width = 15,
+                                      text = data[i][0],
+                                      fg = "white",
+                                      bg = "#303030",
+                                      font=("Arial", 20, "bold")))
+            self.entries[len(self.entries) -1].place(x=225, y = 250 + (30*i))
+            #level
+            self.entries.append(Label(self.canvas,
+                                      width = 15,
+                                      text = data[i][1],
+                                      fg = "white",
+                                      bg = "#303030",
+                                      font=("Arial", 20, "bold")))
+            self.entries[len(self.entries) -1].place(x=525, y = 250 + (30*i))
+            #score
+            self.entries.append(Label(self.canvas,
+                                      width = 15,
+                                      text = data[i][2],
+                                      fg = "white",
+                                      bg = "#303030",
+                                      font=("Arial", 20, "bold")))
+            self.entries[len(self.entries) -1].place(x=825, y = 250 + (30*i))
+        self.main_menu_button = Button(self.canvas, image=self.window.main_menu_btn_img, command=self.return_to_menu)
+        self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=590)
         print(data)
         
         

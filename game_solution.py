@@ -11,7 +11,7 @@ def configure_window():
     window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
     window.title("Mothership")
     #Loads all the assets so they can be used later
-    #GAME ASSETS
+    #MAIN GAME ASSETS
     window.ufo = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((60,60)))
     window.player_img = ImageTk.PhotoImage(Image.open("assets/player.png").resize((60,60)))
     window.level_complete_image = ImageTk.PhotoImage(Image.open("assets/level_complete.png").resize((512, 108)))
@@ -20,11 +20,16 @@ def configure_window():
     #TITLES
     window.leaderboard_title = ImageTk.PhotoImage(Image.open("assets/leaderboard.png"))
     window.paused_title = ImageTk.PhotoImage(Image.open("assets/paused.png").resize((512, 176)))
+    window.how_to_title = ImageTk.PhotoImage(Image.open("assets/howtotitle.png").resize((512, 125)))
     #MAIN MENU
     window.start_btn = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
     window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))
     window.how_to_btn = ImageTk.PhotoImage(Image.open("assets/howtobtn.png").resize((125, 45)))
     window.bindings_btn = ImageTk.PhotoImage(Image.open("assets/bindingsbtn.png").resize((125, 45)))
+    
+    #PAUSE MENU
+    window.save_btn_img = ImageTk.PhotoImage(Image.open("assets/savebtn.png").resize((250, 91)))
+    window.main_menu_btn_img = ImageTk.PhotoImage(Image.open("assets/mainmenubtn.png").resize((250, 91)))
     
     #BOSS KEY ASSET
     window.boss_key_img = ImageTk.PhotoImage(Image.open("assets/boss_image.png").resize((WINDOW_WIDTH, WINDOW_HEIGHT)))

@@ -2,6 +2,7 @@ from tkinter import Entry, Label, Button
 class GameOverMenu:
     def return_to_menu(self):
         self.write_data()
+        #Imported here to stop circular import error
         from states.main_menu import MainMenu
         self.remove_assets()
         MainMenu(self.window, self.canvas)
