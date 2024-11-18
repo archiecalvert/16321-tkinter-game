@@ -4,6 +4,17 @@ from tkinter import Label, Button
 class Leaderboard:
     def load_leaderboard_data(self):
         '''Loads leaderboard data from "leaderboard.txt" and adds it to an array.'''
+        def sort_entries(entries):
+            '''Bubble sort to sort the entries into descending order'''
+            length = len(entries)
+            for i in range(length):
+                for j in range(length - i - 1):
+                    if entries[j+1][2] > entries[j][2]:
+                        #Swaps the items around in the array
+                        temp = entries[j]
+                        entries[j] = entries[j+1]
+                        entries[j+1] = temp
+            return entries
         loaded_data = []
         leaderboard_file = open("data/leaderboard.txt", "r")
         for line in leaderboard_file:
@@ -12,7 +23,8 @@ class Leaderboard:
         data = []
         for i in range(len(loaded_data)):
             data.append([loaded_data[i][0], int(loaded_data[i][1]), int(loaded_data[i][2].replace("\n", ""))])
-        return data
+        sorted_data = sort_entries(data)
+        return sorted_data
     def return_to_menu(self):
         '''Removes all leaderboard assets and returns to the main menu.'''
         self.canvas.delete("all")

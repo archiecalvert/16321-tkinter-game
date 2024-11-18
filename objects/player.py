@@ -10,7 +10,6 @@ class Player:
     is_invincible = False
     #Movement variables
     velocity = [0,0]
-    acceleration = [0,0]
     coordinates = [0,0]
     def get_bindings(self):
         bindings_file = open("data/bindings.txt", "r")
@@ -47,6 +46,7 @@ class Player:
            event.keysym.lower() == self.right_key):
             self.acceleration[0] = 1
     def update(self):
+        print(self.acceleration)
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
         
@@ -64,7 +64,6 @@ class Player:
         self.canvas = canvas
         self.lives = lives
         self.get_bindings()
-        y = self.canvas.winfo_reqheight() - 50
         #creates a player rectangle at the center of the screen
         self.sprite = canvas.create_image((self.canvas.winfo_reqwidth())/2,
                                           (self.canvas.winfo_reqheight())/2,

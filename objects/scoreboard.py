@@ -28,7 +28,6 @@ class Scoreboard:
         self.level = level
         self.WINDOW_WIDTH = self.canvas.winfo_reqwidth()
         self.WINDOW_HEIGHT = self.canvas.winfo_reqheight()
-
         self.background = canvas.create_rectangle(0,self.WINDOW_HEIGHT - self.HEIGHT,self.WINDOW_WIDTH, self.WINDOW_HEIGHT, fill = "#202020")
         #LEVEL TEXT DISPLAY
         self.level_text = Label(canvas, text=f"Level: {level}")

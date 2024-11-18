@@ -96,7 +96,6 @@ class MainGame:
         return [x/magnitude, y/magnitude]
     def check_collisions(self):
         '''Checks to see if any bullets are colliding with the player or enemies'''
-        player_reference = self.canvas.coords(self.player.sprite)
         #Checks to see if each bullet is intersecting an object
         for bullet in self.bullets:
             if(bullet is None): 
@@ -162,10 +161,9 @@ class MainGame:
             GameOverMenu(self.window, self.canvas, self.score, self.level)
             pass
     def handle_keyboard_input(self, event):
-        print(event)
         if(self.player is None or self.game_state == "death"): return
+        self.player.move_player(event)
         self.game_state = "in_game"
-        self.player.move_player(event)      
         if(event.char.lower() == "p"):
             self.pause = not self.pause
             self.toggle_pause_graphics()
@@ -212,9 +210,8 @@ class MainGame:
                 self.boss_key_state = False
                 self.canvas.delete(self.boss_key_image)
     def handle_mouse_input(self, event):
-        print(event)
         #Detects if the left mouse button is pressed
-        if(not self.pause):
+        if(not self.pause and self.game_state != "begin"):
             if(event.num == self.shoot_bind):
                 self.shoot_bullet(event.x, event.y)
     
@@ -274,6 +271,7 @@ class MainGame:
             self.reset_game()
             
     def create_entities(self):
+        self.game_state = "begin"
         self.player = Player(self.window, self.canvas, 3)
         self.player.coordinates = [0,0]
         self.player.acceleration = [0,0]
