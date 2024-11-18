@@ -2,10 +2,19 @@ import os
 import sys
 from tkinter import Label, Button
 class Leaderboard:
+    '''Leaderboard menu which displays the top 10 players games in the "data/leaderboard.txt" file'''
     def load_leaderboard_data(self):
         '''Loads leaderboard data from "leaderboard.txt" and adds it to an array.'''
         def sort_entries(entries):
-            '''Bubble sort to sort the entries into descending order'''
+            '''Bubble sort to sort the entries into descending order
+            
+            Parameters:
+                entries : [[string, int, int]]
+                    an array that contains the leaderboard entries (name, level, score)
+            
+            Returns:
+                [[string, int, int]] : the sorted array of entries
+            '''
             length = len(entries)
             for i in range(length):
                 for j in range(length - i - 1):
@@ -39,6 +48,13 @@ class Leaderboard:
         MainMenu(self.window, self.canvas)
     
     def __init__(self, window, canvas):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window object
+            canvas : object
+                the main tkinter canvas object where the leaderboard is displayed
+        '''
         self.canvas = canvas
         self.window = window
         self.WINDOW_WIDTH = self.canvas.winfo_reqwidth()
@@ -48,7 +64,7 @@ class Leaderboard:
                                           anchor = "center")
         #background rectangle
         self.canvas.create_rectangle(150, 190, self.canvas.winfo_reqwidth() - 150, self.canvas.winfo_reqheight() - 150, fill="#202020")
-        
+        #Text for the "Player" table header
         self.name_title = Label(self.canvas,
                                       width = 15,
                                       text = "Player",
@@ -56,7 +72,7 @@ class Leaderboard:
                                       bg = "#202020",
                                       font=("Arial", 20, "bold"))
         self.name_title.place(x=225, y=200)
-        
+        #Text for the "Level" table header
         self.level_title = Label(self.canvas,
                                       width = 15,
                                       text = "Level",
@@ -64,7 +80,7 @@ class Leaderboard:
                                       bg = "#202020",
                                       font=("Arial", 20, "bold"))
         self.level_title.place(x=525, y=200)
-        
+        #Text for the "Score" table header
         self.score_title = Label(self.canvas,
                                       width = 15,
                                       text = "Score",
@@ -72,6 +88,7 @@ class Leaderboard:
                                       bg = "#202020",
                                       font=("Arial", 20, "bold"))
         self.score_title.place(x=825, y=200)
+        #Gets the sorted leaderboard data
         data = self.load_leaderboard_data()
         self.entries = []
         #limits the leaderboard to the top 10 players
@@ -80,7 +97,7 @@ class Leaderboard:
         else:
             entries_length = len(data)
         for i in range(entries_length):
-            #name 
+            #name entry
             self.entries.append(Label(self.canvas,
                                       width = 15,
                                       text = str(data[i][0]),
@@ -88,7 +105,7 @@ class Leaderboard:
                                       bg = "#303030",
                                       font=("Arial", 20, "bold")))
             self.entries[len(self.entries) -1].place(x=225, y = 250 + (30*i))
-            #level
+            #level entry
             self.entries.append(Label(self.canvas,
                                       width = 15,
                                       text = data[i][1],
@@ -96,7 +113,7 @@ class Leaderboard:
                                       bg = "#303030",
                                       font=("Arial", 20, "bold")))
             self.entries[len(self.entries) -1].place(x=525, y = 250 + (30*i))
-            #score
+            #score entry
             self.entries.append(Label(self.canvas,
                                       width = 15,
                                       text = data[i][2],
@@ -105,9 +122,4 @@ class Leaderboard:
                                       font=("Arial", 20, "bold")))
             self.entries[len(self.entries) -1].place(x=825, y = 250 + (30*i))
         self.main_menu_button = Button(self.canvas, image=self.window.main_menu_btn_img, command=self.return_to_menu)
-        self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=590)
-        print(data)
-        
-        
-        
-        
+        self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=590)        

@@ -1,12 +1,13 @@
-from tkinter import Tk, Canvas, PhotoImage
+'''The main program file for my game. This loads all the necessary assets into the window and configures the main window and canvas. It then passes control to the main menu once set up'''
+
+from tkinter import Tk, Canvas
 from PIL import Image, ImageTk
 from states.main_menu import MainMenu
 
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
-current_level = None
 def configure_window():
-    ''' Configures the window to be fixed size and non-resizable. Also loads in the assets'''
+    ''' Configures the window to be fixed size and non-resizable. Loads in the assets which can be accessed by the rest of the program.'''
     window.resizable(False, False)
     window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
     window.title("Mothership")
@@ -28,11 +29,11 @@ def configure_window():
     window.how_to_btn = ImageTk.PhotoImage(Image.open("assets/howtobtn.png").resize((125, 45)))
     window.bindings_btn = ImageTk.PhotoImage(Image.open("assets/bindingsbtn.png").resize((125, 45)))
     window.load_save_btn_img = ImageTk.PhotoImage(Image.open("assets/loadbtn.png").resize((125, 45)))
-    
+
     #PAUSE MENU
     window.save_btn_img = ImageTk.PhotoImage(Image.open("assets/savebtn.png").resize((250, 91)))
     window.main_menu_btn_img = ImageTk.PhotoImage(Image.open("assets/mainmenubtn.png").resize((250, 91)))
-    
+
     #BOSS KEY ASSET
     window.boss_key_img = ImageTk.PhotoImage(Image.open("assets/boss_image.png").resize((WINDOW_WIDTH, WINDOW_HEIGHT)))
 
@@ -48,4 +49,3 @@ canvas.pack()
 configure_window()
 MainMenu(window, canvas)
 window.mainloop()
-    

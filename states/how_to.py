@@ -11,9 +11,15 @@ class HowToMenu:
         MainMenu(self.window, self.canvas)
         pass
     def __init__(self, window, canvas):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window object
+            canvas : object
+                the main tkinter canvas object
+        '''
         self.canvas = canvas
         self.window = window
-        
         self.title = self.canvas.create_image(self.canvas.winfo_reqwidth()/2,
                                               150,
                                               image=self.window.how_to_title,
@@ -41,7 +47,7 @@ class HowToMenu:
                                  420,
                                  image=self.window.enemy_how_to)
         self.enemy_text.place(x=335, y=350)
-        #MAIN MENU
+        #Main Menu button variables
         self.main_menu_button = Button(self.canvas, image=self.window.main_menu_btn_img, anchor="center", borderwidth=0, command = self.return_to_menu)
         self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=550)
 

@@ -5,17 +5,31 @@ class Mothership():
     HEIGHT = 100
     health = 100
     bullet_delay = 10
-    def shoot_turret(self, player, ship_ref, speed, size):
+    def shoot_turret(self, player, speed, size):
+        '''
+        Parameters:
+            player : object
+                the player object where the bullet is travelling towards
+            speed : int
+                the speed that the bullet will travel once fired
+            size : int
+                the size of the bullet to be fired, measured in pixels
+                
+        Returns:
+            entity : Bullet
+                a new bullet object that is aimed towards the player's ship
+        '''
         turret_no = random.randint(1,2)
         ship_pos = [0,0]
         window_width = self.canvas.winfo_reqwidth()
         window_height = self.canvas.winfo_reqheight()
+        #Selects whether the bullet will be fired from the left or right side of the ship
         if(turret_no == 1):
-            ship_pos[0] = self.canvas.coords(ship_ref)[0] + 30 + player.coordinates[0]
-            ship_pos[1] = self.canvas.coords(ship_ref)[1] + player.coordinates[1] + 50
+            ship_pos[0] = self.canvas.coords(self.sprite)[0] + 30 + player.coordinates[0]
+            ship_pos[1] = self.canvas.coords(self.sprite)[1] + player.coordinates[1] + 50
         else:
-            ship_pos[0] = self.canvas.coords(ship_ref)[0] + 290 + player.coordinates[0]
-            ship_pos[1] = self.canvas.coords(ship_ref)[1] + player.coordinates[1] + 50
+            ship_pos[0] = self.canvas.coords(self.sprite)[0] + 290 + player.coordinates[0]
+            ship_pos[1] = self.canvas.coords(self.sprite)[1] + player.coordinates[1] + 50
         entity = Bullet(self.window,
                         self.canvas,
                         ship_pos,
@@ -25,17 +39,32 @@ class Mothership():
                         size,
                         damage=10,
                         colour="green")
-        
         entity.ignore_enemies = True
         return entity
     def update(self, player_coordinates):
+        '''
+        Parameters:
+            player_coordinates : [float, float]
+                the world coordinates of the player (not its screen position, as this is constant)
+        '''
         self.bullet_delay -= 1
         if(self.bullet_delay < 0):
             self.bullet_delay = self.bullet_delay_store
-        '''Moves the ship relative to the player coordinates'''
+        #Moves the ship relative to the player coordinates
         self.canvas.coords(self.sprite, self.coordinates[0] - player_coordinates[0],
                            -player_coordinates[1] + self.coordinates[1])
     def __init__(self, window, canvas, health, bullet_delay):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window
+            canvas : object
+                the main tkinter canvas
+            health : int
+                the health that the mothership will spawn in with
+            bullet_delay : int
+                the time in between firing the bullets at the player
+        '''
         self.window = window
         self.canvas = canvas
         self.bullet_delay = self.bullet_delay_store = bullet_delay
@@ -44,4 +73,3 @@ class Mothership():
         self.health = health
         self.sprite = self.canvas.create_image((self.canvas.winfo_reqwidth() - self.WIDTH)/2, 400 - self.HEIGHT/2,
                                                image=self.window.mothership_image, anchor = "nw")
-        #self.sprite = self.canvas.create_rectangle((self.canvas.winfo_reqwidth() - self.WIDTH)/2, 400 - self.HEIGHT/2, (self.canvas.winfo_reqwidth() + self.WIDTH)/2, 400 + self.HEIGHT/2, fill="purple")        

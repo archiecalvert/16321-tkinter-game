@@ -21,6 +21,17 @@ class GameOverMenu:
         self.continue_button.destroy()
         self.canvas.delete("all")
     def __init__(self, window, canvas, score, level):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window object
+            canvas : object
+                the main tkinter canvas object
+            score : int
+                the players score when they died
+            level : int
+                the players level when they died
+        '''
         self.canvas = canvas
         self.window = window
         self.score = score

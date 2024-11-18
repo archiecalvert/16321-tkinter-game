@@ -7,8 +7,19 @@ class Scoreboard:
         self.health_text.destroy()
         self.score_text.destroy()
         self.destroryed = True
-        pass
+
     def update_values(self, canvas, player_health, score, level):
+        '''
+        Parameters:
+            canvas : object
+                the main canvas object where the scoreboard is displayed
+            player_health : int
+                the player's health at the current moment in the game
+            score : int
+                the players score at the current moment in the game
+            level : int
+                the level at the current moment in the game
+        '''
         if (not self.destroyed):
             self.player_health = player_health
             self.score = score
@@ -20,6 +31,19 @@ class Scoreboard:
             self.health_text.config(text=f"Health: {self.player_health}")
             self.score_text.config(text=f"Score: {self.score}")
     def __init__(self, canvas, player_health, score, level):
+        '''
+        The scoreboard is the menu at the bottom of the screen in game
+        
+        Parameters:
+            canvas : object
+                the main canvas object where the scoreboard is displayed
+            player_health : int
+                the player's health at the current moment in the game
+            score : int
+                the players score at the current moment in the game
+            level : int
+                the level at the current moment in the game
+        '''
         self.destroyed = False
         self.game_state = "begin"
         self.canvas = canvas

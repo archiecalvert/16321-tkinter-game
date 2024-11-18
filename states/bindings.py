@@ -27,6 +27,7 @@ class BindingsMenu:
            self.right_entry.get().strip().lower() in valid_keys and
            self.shoot_entry.get().strip().lower() in valid_mouse_buttons):
             binding_file = open("data/bindings.txt", "w")
+            #Formats and writes the data for the bindings to the binding file
             binding_file.write(f"{self.up_entry.get().strip().lower()}\n")
             binding_file.write(f"{self.down_entry.get().strip().lower()}\n")
             binding_file.write(f"{self.left_entry.get().strip().lower()}\n")
@@ -39,6 +40,10 @@ class BindingsMenu:
             
         
     def get_bindings(self):
+        '''
+        Returns:
+            [string, string. string, string, string] : the characters/keys for the bindings 
+        '''
         bindings_file = open("data/bindings.txt", "r")
         data = []
         for line in bindings_file:
@@ -52,6 +57,13 @@ class BindingsMenu:
         return data
         
     def __init__(self, window, canvas):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window object
+            canvas : object
+                the main tkinter canvas object
+        '''
         self.canvas = canvas
         self.window = window
         self.title = self.canvas.create_image(self.canvas.winfo_reqwidth()/2,

@@ -10,16 +10,39 @@ class Enemy:
     velocity = [0,0]
     bullet_delay = 10
     def normalise(self, x, y):
+        '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
+        
+        Parameters:
+            x : float
+                the x component of the vector
+            y : float
+                the y component of the vector
+        Returns:
+            [float, float] : the normalized version of the vector, where it will be a unit vector.
+        '''
+        #Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
         #Avoids division by zero error
         if(magnitude == 0): return [0,0]
         return [x/magnitude, y/magnitude]
-    def shoot_turret(self, player, ship_ref, speed, size):
-        ship_ref = self.sprite
+    def shoot_turret(self, player, speed, size):
+        '''
+        Creates a bullet directed at the player
+        Parameters:
+            player : object
+                the player object in the game
+            speed : int
+                the speed in which the bullet will travel once fired
+            size : int
+                the size the bullet will spawn, measured in pixels
 
+        Returns:
+            entity : object
+                the bullet object that is aimed at the player
+        '''
+        #The ships position in the world (offset by the players)
         ship_pos = [self.canvas.coords(self.sprite)[0] + self.player.coordinates[0],
                     self.canvas.coords(self.sprite)[1] + self.player.coordinates[1]]
-        
         window_width = self.canvas.winfo_reqwidth()
         window_height = self.canvas.winfo_reqheight()
         entity = Bullet(self.window,
@@ -31,22 +54,25 @@ class Enemy:
                         size,
                         damage=5,
                         colour="green")
-        
         entity.ignore_enemies = True
         return entity
     def move_self(self):
         #using acceleration makes the movement more floaty
         player_screen_coordinates = self.canvas.coords(self.player.sprite)
         self_screen_coordinates = self.canvas.coords(self.sprite)
+        #checks to see if the enemy is left of the player
         if(self_screen_coordinates[0] < player_screen_coordinates[0]):
             self.acceleration[0] = self.acceleration_change
+        #checks to see if the enemy is below the player
         if(self_screen_coordinates[1] < player_screen_coordinates[1]):
             self.acceleration[1] = self.acceleration_change
+        #checks to see if the enemy is right of the player
         if(self_screen_coordinates[0] > player_screen_coordinates[0]):
             self.acceleration[0] = -self.acceleration_change
+        #checks to see if the enemy is above the player
         if(self_screen_coordinates[1] > player_screen_coordinates[1]):
             self.acceleration[1] = -self.acceleration_change
-    
+
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
         
@@ -66,13 +92,25 @@ class Enemy:
         if(self.bullet_delay < 0):
             self.bullet_delay = self.bullet_delay_store
         self.move_self()
-    def __init__(self, window, canvas, health, speed, origin, player,):#
+    def __init__(self, window, canvas, health, origin, player):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window
+            canvas : object
+                the main canvas to draw the enemy to
+            health : int
+                the health the enemy spawns in with
+            origin: [float, float]
+                the position where the enemy will spawn in (measured in world coordinates)
+            player : object
+                the main player object
+        '''
         self.acceleration_change = random.randint(1,5)/10
         self.bullet_delay = self.bullet_delay_store = random.randint(50, 100)
         self.canvas = canvas
         self.window = window
         self.health = health
-        self.speed = speed
         self.player = player
         self.coordinates = origin
         self.sprite = canvas.create_image(origin[0], origin[1], image=self.window.ufo, anchor="center")

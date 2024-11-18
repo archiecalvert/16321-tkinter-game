@@ -11,21 +11,11 @@ import time
 class MainGame:
     FPS = 100
     STAR_COUNT = 1000
-    STAR_SPEED = 2
-    MAX_PLAYER_VELOCITY = 10
-    score = 0
-    count = 0
-    enemies = []
-    stars = []
-    star_coordinates = []
-    bullets = []
-    pause = False
-    boss_key_state = False
-    game_state = "begin"
     player_damage = 10
-    #keeps track of the original player damage
+    #keeps track of the original player damage for when instant kill is activated
     player_damage_original = player_damage
     def get_mouse_binds(self):
+        '''Gets the players mouse bind from "data/bindings.txt".'''
         bindings_file = open("data/bindings.txt", "r")
         data = []
         for line in bindings_file:
@@ -34,8 +24,10 @@ class MainGame:
         if(data[4] == "left"):
             self.shoot_bind = 1
         else:
+            #value for the right click on the mouse
             self.shoot_bind = 3
     def quit_to_menu(self):
+        '''Completely clears the canvas of buttons, shapes and images, and then will create a new instance of the Main Menu class'''
         self.game_state = "death"
         if(self.scoreboard is not None): self.scoreboard.destroy()
         self.pause = True
@@ -61,6 +53,7 @@ class MainGame:
         self.write_save()
         self.quit_to_menu()
     def toggle_pause_graphics(self):
+        '''Support function for the pause functionality. It will hide/load the graphics for the menu'''
         if(self.game_state == "death"): return
         if(self.pause):
             self.pause_title = self.canvas.create_image(self.WINDOW_WIDTH/2,
@@ -77,12 +70,21 @@ class MainGame:
             self.canvas.delete(self.pause_title)
             self.main_menu_button.destroy()
             self.save_button.destroy()
-    def set_player_damage(self, amount):
-        self.player_damage = amount
-        self.player_damage_original = amount
-    def check_intersecting(self, rectangle_1_coords, rectangle_1_dimensions, rectangle_2_coords, rectangle_2_dimensions):
+    def check_intersecting(self, rectangle_1_coords, rectangle_1_dimensions,
+                           rectangle_2_coords, rectangle_2_dimensions):
         ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on the AABB method.
-            Coordinates are in terms of screen position, not world position'''
+            Coordinates are in terms of screen position, not world position
+            
+            Parameters:
+                rectangle_1_coords : [float, float]
+                            the screen coordinates of rectangle 1
+                rectangle_1_dimensions : [float, float]
+                            the physical dimensions of rectangle 1 measured in pixels
+                rectangle_2_coords : [float, float]
+                            the screen coordinates of rectangle 2
+                rectangle_2_dimensions : [float, float]
+                            the physical dimensions of rectangle 2 measured in pixels
+            '''
         if (rectangle_1_coords[0] < rectangle_2_coords[0] + rectangle_2_dimensions[0] and
             rectangle_1_coords[0] + rectangle_1_dimensions[0] > rectangle_2_coords[0] and
             rectangle_1_coords[1] < rectangle_2_coords[1] + rectangle_2_dimensions[1] and
@@ -90,14 +92,26 @@ class MainGame:
             return True
         return False
     def normalise(self, x, y):
-        '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector'''
+        '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
+        
+        Parameters:
+            x : float
+                the x component of the vector
+            y : float
+                the y component of the vector
+        Returns:
+            [float, float] : the normalized version of the vector, where it will be a unit vector.
+        '''
+        #Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
+        #Avoids division by zero error
         if(magnitude == 0): return [0,0]
         return [x/magnitude, y/magnitude]
     def check_collisions(self):
         '''Checks to see if any bullets are colliding with the player or enemies'''
         #Checks to see if each bullet is intersecting an object
         for bullet in self.bullets:
+            #Cleans up the list in case any bullets weren't properly removed
             if(bullet is None): 
                 self.bullets.remove(bullet)
                 break
@@ -112,11 +126,12 @@ class MainGame:
                                            bullet_coords,
                                            bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
+                    #Avoids an error 
                     try: self.bullets.remove(bullet)
                     except: pass
                     enemy.health -= self.player_damage
                     self.score += 100
-                    #if the enemys health is negative, it is deleted
+                    #if the enemys health is negative, it is deleted and removed from the "enemies" list
                     if(enemy.health < 0):
                         self.enemies.remove(enemy)
                         self.canvas.delete(enemy.sprite)
@@ -131,14 +146,20 @@ class MainGame:
                 if(bullet.ignore_enemies and not self.player.is_invincible):
                     self.player.health -= bullet.damage
     def shoot_bullet(self, x, y):
-        '''Shoots a bullet from the players position(centre screen), and fires it towards the world position of (x,y) where x,y are screen coodinates'''
+        '''Shoots a bullet from the players position(centre screen), and fires it towards the world position of (x,y) where x,y are screen coodinates
+        
+        Parameters:
+            x : float
+                the x position of the target in screen coordinates
+            y : float
+                the y position of the target in screen coordinates
+        '''
         self.bullets.append(Bullet(self.window,
                                    self.canvas,
                                    [self.player.coordinates[0] + self.WINDOW_WIDTH/2, self.player.coordinates[1] + self.WINDOW_HEIGHT/2],
                                    [x + self.player.coordinates[0], y + self.player.coordinates[1]],
                                    30, 10, 10,
                                     colour = "yellow"))
-        pass
     def check_player_state(self):
         '''Updates the current state of the player'''
         if(self.player is None): return
@@ -159,8 +180,14 @@ class MainGame:
             self.canvas.delete("all")
             self.scoreboard.destroy()
             GameOverMenu(self.window, self.canvas, self.score, self.level)
-            pass
     def handle_keyboard_input(self, event):
+        '''The main keyboard input function for the game. This function also calls other key functions that require the keyboard data.
+        
+        Parameters:
+            event: array
+                the event object generated by Tkinter's keyboard input functions
+
+        '''
         if(self.player is None or self.game_state == "death"): return
         self.player.move_player(event)
         self.game_state = "in_game"
@@ -179,11 +206,9 @@ class MainGame:
                 self.FPS = 10
             else:
                 self.FPS = 100
-            pass
         if(event.char.lower() == "0"):
             #invincibility toggle
             self.player.is_invincible = not self.player.is_invincible
-            pass
         if(event.char.lower() == "7"):
             #instant kill
             if(self.player_damage == self.player_damage_original):
@@ -210,12 +235,19 @@ class MainGame:
                 self.boss_key_state = False
                 self.canvas.delete(self.boss_key_image)
     def handle_mouse_input(self, event):
+        '''The main event handler for the mouse
+        
+        Parameters:
+            event: array
+                the event object generated by Tkinter's mouse input functions
+        '''
         #Detects if the left mouse button is pressed
         if(not self.pause and self.game_state != "begin"):
             if(event.num == self.shoot_bind):
                 self.shoot_bullet(event.x, event.y)
     
     def update_stars(self):
+        '''Moves the stars relative to the players world position'''
         count = 0
         for star in self.stars:
             #places the star at its initial position, and then offsets by the player position
@@ -247,6 +279,7 @@ class MainGame:
         self.canvas.delete("all")
         MainGame(self.window, self.canvas, self.level + 1, self.score)
     def update_entities(self):
+        '''Calls the update function for the enemies, player, and the mothership'''
         if(self.mothership is not None): self.mothership.update(self.player.coordinates)
         #Deletes bullets that are off screen to improve performance
         for bullet in self.bullets:
@@ -262,15 +295,16 @@ class MainGame:
             enemy.update(self.player.coordinates)
             #allows for the enmy to shoot
             if(enemy is not None and enemy.bullet_delay <= 0 and self.game_state == "in_game"):
-                self.bullets.append(enemy.shoot_turret(self.player, enemy.sprite, 20, 20))
+                self.bullets.append(enemy.shoot_turret(self.player, 20, 20))
         #allows for the mothership to shoot
         if(self.mothership is not None and self.mothership.bullet_delay <= 0 and self.game_state == "in_game"):
-            self.bullets.append(self.mothership.shoot_turret(self.player, self.mothership.sprite, 35, 20))
+            self.bullets.append(self.mothership.shoot_turret(self.player, 35, 20))
         #when the level is complete (the mothership dies)
         if(self.mothership is None):
             self.reset_game()
             
     def create_entities(self):
+        '''Called when the game has been reset/created. Completely resets every single entity in the game'''
         self.game_state = "begin"
         self.player = Player(self.window, self.canvas, 3)
         self.player.coordinates = [0,0]
@@ -286,7 +320,7 @@ class MainGame:
         enemy_count = self.level
         if(enemy_count > 15): enemy_count = 15
         for i in range(enemy_count):
-            self.enemies.append(Enemy(self.window, self.canvas, 50, 10, [random.randint(-300, 300),self.mothership.coordinates[1]], self.player))
+            self.enemies.append(Enemy(self.window, self.canvas, 50, [random.randint(-300, 300),self.mothership.coordinates[1]], self.player))
         
     def game_loop(self):
         '''Responsible for updating all game objects in the game. It runs at a fixed framerate stated by the constant "FPS"'''
@@ -303,6 +337,23 @@ class MainGame:
         if(self.game_state == "death"): return
         self.window.after(int((1000)/self.FPS), self.game_loop)
     def __init__(self, window, canvas, level, current_score):
+        '''
+        Parameters:
+            window : object
+                the main tkinter window object which holds the canvas
+            canvas : object
+                the main tkinter canvas where all of the game will be drawn
+            level : int
+                the level that will be loaded when the MainGame class is instantiated
+            current_score : int
+                the current score that will be loaded when the MainGame class is instantiated
+        '''
+        self.enemies = []
+        self.stars = []
+        self.star_coordinates = []
+        self.bullets = []
+        self.pause = False
+        self.boss_key_state = False
         self.level = level
         self.score = current_score
         self.WINDOW_WIDTH = canvas.winfo_reqwidth()

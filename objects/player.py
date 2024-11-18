@@ -46,7 +46,6 @@ class Player:
            event.keysym.lower() == self.right_key):
             self.acceleration[0] = 1
     def update(self):
-        print(self.acceleration)
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
         
