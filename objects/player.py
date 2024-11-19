@@ -2,6 +2,7 @@ import math
 import os
 from objects.bullet import Bullet
 
+
 class Player:
     MAX_PLAYER_VELOCITY = 10
     PLAYER_WIDTH = 20
@@ -9,8 +10,9 @@ class Player:
     health = 100
     is_invincible = False
     #Movement variables
-    velocity = [0,0]
-    coordinates = [0,0]
+    velocity = [0, 0]
+    coordinates = [0, 0]
+
     def get_bindings(self):
         bindings_file = open("data/bindings.txt", "r")
         data = []
@@ -22,17 +24,28 @@ class Player:
         self.left_key = data[2]
         self.right_key = data[3]
         return data
-        
-    def get_position(self):
-        return self.coordinates
+
     def normalise(self, x, y):
-        '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector'''
+        '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
+
+        Parameters:
+            x : float
+                the x component of the vector
+            y : float
+                the y component of the vector
+        Returns:
+            [float, float] : the normalized version of the vector, where it will be a unit vector.
+        '''
+        # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
-        if(magnitude == 0): return [0,0]
+        # Avoids division by zero error
+        if(magnitude == 0):
+            return [0, 0]
         return [x/magnitude, y/magnitude]
+
     def move_player(self, event):
-        #using acceleration makes the movement more smoother/fluid
-        #movement keys
+        # using acceleration makes the movement more smoother/fluid
+        # movement keys
         if(event.char.lower() == self.up_key or
            event.keysym.lower() == self.up_key):
             self.acceleration[1] = -1
@@ -45,28 +58,29 @@ class Player:
         if(event.char.lower() == self.right_key or
            event.keysym.lower() == self.right_key):
             self.acceleration[0] = 1
+
     def update(self):
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
-        
-        #Normalises the vector so that the velocity is correct on diagonals/constant magnitude
+
+        # Normalises the vector so that the velocity is correct on diagonals/constant magnitude
         self.velocity = self.normalise(self.velocity[0], self.velocity[1])
         self.velocity[0] *= self.MAX_PLAYER_VELOCITY
         self.velocity[1] *= self.MAX_PLAYER_VELOCITY
-        
-        #updates the players world position
+
+        # updates the players world position
         self.coordinates[0] += self.velocity[0]
         self.coordinates[1] += self.velocity[1]
-        return 
-    def __init__(self, window, canvas, lives):
+
+    def __init__(self, window, canvas):
         self.window = window
         self.canvas = canvas
-        self.lives = lives
         self.get_bindings()
         #creates a player rectangle at the center of the screen
         self.sprite = canvas.create_image((self.canvas.winfo_reqwidth())/2,
                                           (self.canvas.winfo_reqheight())/2,
-                                           image=self.window.player_img, anchor="center")
+                                           image=self.window.player_img,
+                                           anchor="center")
     
 
     

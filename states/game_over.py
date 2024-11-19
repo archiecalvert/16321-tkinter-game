@@ -1,25 +1,29 @@
 from tkinter import Entry, Label, Button
+
 class GameOverMenu:
     def return_to_menu(self):
         self.write_data()
-        #Imported here to stop circular import error
+        # Imported here to stop circular import error
         from states.main_menu import MainMenu
         self.remove_assets()
         MainMenu(self.window, self.canvas)
+
     def write_data(self):
         '''Writes the users data to the "leaderboard.txt data file if the name is entered'''
-        if(self.name_input.get() == ""): return
+        if(self.name_input.get() == ""):
+            return
         leaderboard_file = open("data/leaderboard.txt", "a")
         leaderboard_file.write(f"{self.name_input.get()}, {self.level}, {self.score}\n")
         leaderboard_file.close()
         print("Written to file")
-        
+
     def remove_assets(self):
         '''Removes all assets from the canvas'''
         self.name_input.destroy()
         self.name_title.destroy()
         self.continue_button.destroy()
         self.canvas.delete("all")
+
     def __init__(self, window, canvas, score, level):
         '''
         Parameters:
@@ -40,10 +44,10 @@ class GameOverMenu:
         self.name_input = Entry(canvas,
                                 textvariable=self.name,
                                 bg="#202020",
-                                fg = "white",
+                                fg="white",
                                 font=("Arial", 30, "bold"),
                                 borderwidth=0,
-                                width = 10
+                                width=10
                                 )
         self.name_title = Label(canvas,
                                 text="Enter Your Name",
@@ -51,8 +55,11 @@ class GameOverMenu:
                                 bg="black",
                                 borderwidth=0,
                                 font=("Arial", 30, "bold"))
-        self.name_title.place(x=self.canvas.winfo_reqwidth()/2 - 13, y = 150, anchor="center")
+        self.name_title.place(x=self.canvas.winfo_reqwidth()/2 - 13,
+                              y=150,
+                              anchor="center")
         self.name_input.place(x=self.canvas.winfo_reqwidth()/2 - 117, y=200)
-        self.continue_button = Button(canvas, image = self.window.continue_btn_img, command = self.return_to_menu)
+        self.continue_button = Button(canvas,
+                                      image=self.window.continue_btn_img,
+                                      command=self.return_to_menu)
         self.continue_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=400)
-        pass

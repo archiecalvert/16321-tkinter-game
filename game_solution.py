@@ -1,48 +1,50 @@
 '''The main program file for my game. This loads all the necessary assets into the window and configures the main window and canvas. It then passes control to the main menu once set up'''
-
 from tkinter import Tk, Canvas
 from PIL import Image, ImageTk
 from states.main_menu import MainMenu
 
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
+
+
 def configure_window():
-    ''' Configures the window to be fixed size and non-resizable. Loads in the assets which can be accessed by the rest of the program.'''
+    '''Configures the window to be fixed size and non-resizable. Loads in the assets which can be accessed by the rest of the program.'''
     window.resizable(False, False)
     window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
     window.title("Mothership")
-    #Loads all the assets so they can be used later
-    #MAIN GAME ASSETS
-    window.ufo = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((60,60)))
-    window.player_img = ImageTk.PhotoImage(Image.open("assets/player.png").resize((60,60)))
+    # MAIN GAME ASSETS
+    window.ufo = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((60, 60)))
+    window.player_img = ImageTk.PhotoImage(Image.open("assets/player.png").resize((60, 60)))
     window.level_complete_image = ImageTk.PhotoImage(Image.open("assets/level_complete.png").resize((512, 108)))
     window.mothership_image = ImageTk.PhotoImage(Image.open("assets/mothership.png").resize((32*10, 16*10)))
     window.game_over_image = ImageTk.PhotoImage(Image.open("assets/game_over.png").resize((512, 200)))
-    #TITLES
+    # TITLES
     window.leaderboard_title = ImageTk.PhotoImage(Image.open("assets/leaderboard.png"))
     window.paused_title = ImageTk.PhotoImage(Image.open("assets/paused.png").resize((512, 176)))
     window.how_to_title = ImageTk.PhotoImage(Image.open("assets/howtotitle.png").resize((512, 125)))
     window.bindings_title = ImageTk.PhotoImage(Image.open("assets/bindingstitle.png").resize((512, 148)))
-    #MAIN MENU
+    # MAIN MENU
     window.start_btn = ImageTk.PhotoImage(Image.open("assets/start.png").resize((250, 91)))
     window.leaderboard_btn_img = ImageTk.PhotoImage(Image.open("assets/leaderboardbtn.png").resize((125, 45)))
     window.how_to_btn = ImageTk.PhotoImage(Image.open("assets/howtobtn.png").resize((125, 45)))
     window.bindings_btn = ImageTk.PhotoImage(Image.open("assets/bindingsbtn.png").resize((125, 45)))
     window.load_save_btn_img = ImageTk.PhotoImage(Image.open("assets/loadbtn.png").resize((125, 45)))
 
-    #PAUSE MENU
+    # PAUSE MENU
     window.save_btn_img = ImageTk.PhotoImage(Image.open("assets/savebtn.png").resize((250, 91)))
     window.main_menu_btn_img = ImageTk.PhotoImage(Image.open("assets/mainmenubtn.png").resize((250, 91)))
 
-    #BOSS KEY ASSET
+    # BOSS KEY ASSET
     window.boss_key_img = ImageTk.PhotoImage(Image.open("assets/boss_image.png").resize((WINDOW_WIDTH, WINDOW_HEIGHT)))
 
-    #GAME OVER
+    # GAME OVER
     window.continue_btn_img = ImageTk.PhotoImage(Image.open("assets/continuebtn.png").resize((250, 91)))
 
-    #HOW TO ASSETS
+    # HOW TO ASSETS
     window.mothership_how_to = ImageTk.PhotoImage(Image.open("assets/mothership.png").resize((32*6, 16*6)))
     window.enemy_how_to = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((16*6, 16*6)))
+
+
 window = Tk()
 canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
 canvas.pack()

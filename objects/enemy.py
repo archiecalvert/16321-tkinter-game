@@ -2,16 +2,19 @@ import random
 from tkinter import Tk, Canvas, PhotoImage
 from PIL import Image, ImageTk
 from objects.bullet import Bullet
+
+
 class Enemy:
     MAX_VELOCITY = 10
     WIDTH = 50
     HEIGHT = 50
-    acceleration = [0,0]
-    velocity = [0,0]
+    acceleration = [0, 0]
+    velocity = [0, 0]
     bullet_delay = 10
+
     def normalise(self, x, y):
         '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
-        
+
         Parameters:
             x : float
                 the x component of the vector
@@ -20,11 +23,13 @@ class Enemy:
         Returns:
             [float, float] : the normalized version of the vector, where it will be a unit vector.
         '''
-        #Uses pythagoras to get the size of the vector
+        # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
-        #Avoids division by zero error
-        if(magnitude == 0): return [0,0]
+        # Avoids division by zero error
+        if(magnitude == 0):
+            return [0, 0]
         return [x/magnitude, y/magnitude]
+
     def shoot_turret(self, player, speed, size):
         '''
         Creates a bullet directed at the player
@@ -40,58 +45,60 @@ class Enemy:
             entity : object
                 the bullet object that is aimed at the player
         '''
-        #The ships position in the world (offset by the players)
+        # The ships position in the world (offset by the players)
         ship_pos = [self.canvas.coords(self.sprite)[0] + self.player.coordinates[0],
                     self.canvas.coords(self.sprite)[1] + self.player.coordinates[1]]
         window_width = self.canvas.winfo_reqwidth()
         window_height = self.canvas.winfo_reqheight()
-        entity = Bullet(self.window,
-                        self.canvas,
-                        ship_pos,
-                        [player.coordinates[0] + window_width/2,
-                         player.coordinates[1] + window_height/2],
-                        speed,
-                        size,
+        entity = Bullet(window=self.window,
+                        canvas=self.canvas,
+                        origin=ship_pos,
+                        target=[player.coordinates[0] + window_width/2, player.coordinates[1] + window_height/2],
+                        speed=speed,
+                        size=size,
                         damage=5,
                         colour="green")
         entity.ignore_enemies = True
         return entity
+
     def move_self(self):
-        #using acceleration makes the movement more floaty
+        # using acceleration makes the movement more floaty
         player_screen_coordinates = self.canvas.coords(self.player.sprite)
         self_screen_coordinates = self.canvas.coords(self.sprite)
-        #checks to see if the enemy is left of the player
+        # checks to see if the enemy is left of the player
         if(self_screen_coordinates[0] < player_screen_coordinates[0]):
             self.acceleration[0] = self.acceleration_change
-        #checks to see if the enemy is below the player
+        # checks to see if the enemy is below the player
         if(self_screen_coordinates[1] < player_screen_coordinates[1]):
             self.acceleration[1] = self.acceleration_change
-        #checks to see if the enemy is right of the player
+        # checks to see if the enemy is right of the player
         if(self_screen_coordinates[0] > player_screen_coordinates[0]):
             self.acceleration[0] = -self.acceleration_change
-        #checks to see if the enemy is above the player
+        # checks to see if the enemy is above the player
         if(self_screen_coordinates[1] > player_screen_coordinates[1]):
             self.acceleration[1] = -self.acceleration_change
 
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
-        
-        #Normalises the vector so that the velocity is correct on diagonals/constant magnitude
+
+        # Normalises the vector so that the velocity is correct on diagonals/constant magnitude
         self.velocity = self.normalise(self.velocity[0], self.velocity[1])
         self.velocity[0] *= self.MAX_VELOCITY
         self.velocity[1] *= self.MAX_VELOCITY
-        
-        #updates the players world position
+
+        # updates the players world position
         self.coordinates[0] += self.velocity[0]
         self.coordinates[1] += self.velocity[1]
-        #Moves the enemy towards the player, and offset by the players coordinates
+        # Moves the enemy towards the player, and offset by the players coordinates
         self.canvas.coords(self.sprite, self.coordinates[0] - self.player.coordinates[0],
                            self.coordinates[1] - self.player.coordinates[1])
+
     def update(self, *args):
         self.bullet_delay -= 1
         if(self.bullet_delay < 0):
             self.bullet_delay = self.bullet_delay_store
         self.move_self()
+
     def __init__(self, window, canvas, health, origin, player):
         '''
         Parameters:
@@ -106,7 +113,7 @@ class Enemy:
             player : object
                 the main player object
         '''
-        self.acceleration_change = random.randint(1,5)/10
+        self.acceleration_change = random.randint(1, 5)/10
         self.bullet_delay = self.bullet_delay_store = random.randint(50, 100)
         self.canvas = canvas
         self.window = window
