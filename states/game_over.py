@@ -47,8 +47,7 @@ class GameOverMenu:
                                 fg="white",
                                 font=("Arial", 30, "bold"),
                                 borderwidth=0,
-                                width=10
-                                )
+                                width=10)
         self.name_title = Label(canvas,
                                 text="Enter Your Name",
                                 fg="white",

@@ -52,6 +52,7 @@ class BindingsMenu:
         for line in bindings_file:
             data.append(line)
         bindings_file.close()
+        # places the binds from the "bindings.txt" file into the entry boxes
         self.up_entry.insert(0, data[0].strip())
         self.down_entry.insert(0, data[1].strip())
         self.left_entry.insert(0, data[2].strip())

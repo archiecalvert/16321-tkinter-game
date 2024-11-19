@@ -2,3 +2,4 @@ Player1, 6, 19300
 Player2, 11, 77300
 Archie, 11, 80700
 Player3, 9, 44200
+Archie, 5, 17400
