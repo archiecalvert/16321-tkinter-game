@@ -15,11 +15,10 @@ class Enemy:
     def normalise(self, x, y):
         '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
 
-        Parameters:
-            x : float
-                the x component of the vector
-            y : float
-                the y component of the vector
+        Args:
+            x (float): the x component of the vector
+            y (float): the y component of the vector
+
         Returns:
             [float, float] : the normalized version of the vector, where it will be a unit vector.
         '''
@@ -31,15 +30,12 @@ class Enemy:
         return [x/magnitude, y/magnitude]
 
     def shoot_turret(self, player, speed, size):
-        '''
-        Creates a bullet directed at the player
-        Parameters:
-            player : object
-                the player object in the game
-            speed : int
-                the speed in which the bullet will travel once fired
-            size : int
-                the size the bullet will spawn, measured in pixels
+        '''Creates a bullet directed at the player
+
+        Args:
+            player (object): the player object in the game
+            speed (int): the speed in which the bullet will travel once fired
+            size (int): the size the bullet will spawn, measured in pixels
 
         Returns:
             entity : object
@@ -100,18 +96,14 @@ class Enemy:
         self.move_self()
 
     def __init__(self, window, canvas, health, origin, player):
-        '''
-        Parameters:
-            window : object
-                the main tkinter window
-            canvas : object
-                the main canvas to draw the enemy to
-            health : int
-                the health the enemy spawns in with
-            origin: [float, float]
-                the position where the enemy will spawn in (measured in world coordinates)
-            player : object
-                the main player object
+        '''The constructor for the "Enemy" object
+
+        Args:
+            window (object): the main tkinter window
+            canvas (object): the main canvas to draw the enemy to
+            health (int): the health the enemy spawns in with
+            origin ([float, float]): the position where the enemy will spawn in (measured in world coordinates)
+            player (object): the main player object
         '''
         self.acceleration_change = random.randint(1, 5)/10
         self.bullet_delay = self.bullet_delay_store = random.randint(50, 100)

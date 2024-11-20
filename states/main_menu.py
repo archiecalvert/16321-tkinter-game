@@ -1,8 +1,11 @@
 '''
-filename: main_menu.py
-Archie Calvert - 2024
-Creates all the assets/buttons for the main menu.
+File name: main_menu.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file allows for an object (Main Menu) to be created, and will allow for the user to navigate the game.
 '''
+
 from tkinter import Tk, Canvas, PhotoImage, Label, Button
 from PIL import Image, ImageTk
 

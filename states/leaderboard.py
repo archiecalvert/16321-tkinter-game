@@ -1,3 +1,11 @@
+'''
+File name: leaderboard.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file allows for an object (Main Menu) to be created, and will allow for the user to navigate the game.
+'''
+
 import os
 import sys
 from tkinter import Label, Button
@@ -18,6 +26,7 @@ class Leaderboard:
             '''
             length = len(entries)
             for i in range(length):
+                # As the smallest item will move to the top after each pass, "i" can be subtracted
                 for j in range(length - i - 1):
                     if entries[j+1][2] > entries[j][2]:
                         # Swaps the items around in the array
@@ -75,7 +84,7 @@ class Leaderboard:
                                 fg="white",
                                 bg="#202020",
                                 font=("Arial", 20, "bold"))
-        self.name_title.place(x=225, y=200)
+        self.name_title.place(x=self.WINDOW_WIDTH/2 - 415 - 15, y=200)
         # Text for the "Level" table header
         self.level_title = Label(self.canvas,
                                  width=15,
@@ -83,7 +92,7 @@ class Leaderboard:
                                  fg="white",
                                  bg="#202020",
                                  font=("Arial", 20, "bold"))
-        self.level_title.place(x=525, y=200)
+        self.level_title.place(x=self.WINDOW_WIDTH/2 - 115 - 15, y=200)
         # Text for the "Score" table header
         self.score_title = Label(self.canvas,
                                  width=15,
@@ -91,7 +100,7 @@ class Leaderboard:
                                  fg="white",
                                  bg="#202020",
                                  font=("Arial", 20, "bold"))
-        self.score_title.place(x=825, y=200)
+        self.score_title.place(x=self.WINDOW_WIDTH/2 + 185 - 15, y=200)
         # Gets the sorted leaderboard data
         data = self.load_leaderboard_data()
         self.entries = []
@@ -108,7 +117,7 @@ class Leaderboard:
                                       fg="white",
                                       bg="#303030",
                                       font=("Arial", 20, "bold")))
-            self.entries[len(self.entries) - 1].place(x=225, y=250 + (30*i))
+            self.entries[len(self.entries) - 1].place(x=self.WINDOW_WIDTH/2 - 415 - 15, y=250 + (30*i))
             # level entry
             self.entries.append(Label(self.canvas,
                                       width=15,
@@ -116,7 +125,7 @@ class Leaderboard:
                                       fg="white",
                                       bg="#303030",
                                       font=("Arial", 20, "bold")))
-            self.entries[len(self.entries) - 1].place(x=525, y=250 + (30*i))
+            self.entries[len(self.entries) - 1].place(x=self.WINDOW_WIDTH/2 - 115 - 15, y=250 + (30*i))
             # score entry
             self.entries.append(Label(self.canvas,
                                       width=15,
@@ -124,7 +133,7 @@ class Leaderboard:
                                       fg="white",
                                       bg="#303030",
                                       font=("Arial", 20, "bold")))
-            self.entries[len(self.entries) - 1].place(x=825, y=250 + (30*i))
+            self.entries[len(self.entries) - 1].place(x=self.WINDOW_WIDTH/2 + 185 - 15, y=250 + (30*i))
         self.main_menu_button = Button(self.canvas,
                                        image=self.window.main_menu_btn_img,
                                        command=self.return_to_menu)

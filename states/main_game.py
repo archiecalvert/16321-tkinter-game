@@ -1,3 +1,12 @@
+'''
+File name: main_game.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file allows for a game object (MainGame) to be instantiated and will run in a loop until the game finishes.
+    It takes in the main tkinter window and will generate the enemies, player and handle keyboard inputs.
+'''
+
 from objects.player import Player
 from objects.bullet import Bullet
 from objects.enemy import Enemy
