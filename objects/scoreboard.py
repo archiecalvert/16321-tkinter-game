@@ -7,24 +7,24 @@ class Scoreboard:
     def destroy(self):
         self.level_text.destroy()
         self.score_text.destroy()
+        self.lives_text.destroy()
         self.destroryed = True
 
-    def update_values(self, canvas, player_health, score, level, mothership_health):
+    def update_values(self, canvas, player_health, score, level, mothership_health, lives):
         '''
-        Parameters:
-            canvas : object
-                the main canvas object where the scoreboard is displayed
-            player_health : int
-                the player's health at the current moment in the game
-            score : int
-                the players score at the current moment in the game
-            level : int
-                the level at the current moment in the game
+        Args:
+            canvas (object): the main canvas object where the scoreboard is displayed
+            player_health (int): the player's health at the current moment in the game
+            score (int): the players score at the current moment in the game
+            level (int): the level at the current moment in the game
+            mothership_health (int): the currrent health of the mothership
+            lives (int): the number of lives the player has left at the current moment
         '''
         if (not self.destroyed):
             self.player_health = player_health
             self.score = score
             self.level = level
+            self.lives = lives
             # brings the UI to the top of the screen
             self.canvas.tag_raise(self.background)
             self.canvas.tag_raise(self.player_health_bar_background)
@@ -34,6 +34,7 @@ class Scoreboard:
             # changes the values of the labels to the updated values
             self.level_text.config(text=f"Level\n{self.level}")
             self.score_text.config(text=f"Score\n{self.score}")
+            self.lives_text.config(text=f"Lives\n{self.lives}")
             # adjusts the width of the health bar foreground
             width = int(340*(player_health/100))
             if width < 0:
@@ -49,19 +50,17 @@ class Scoreboard:
                                self.WINDOW_WIDTH - 55,
                                self.WINDOW_HEIGHT - self.HEIGHT + 55,)
 
-    def __init__(self, canvas, player_health, score, level, max_mothership_health):
+    def __init__(self, canvas, player_health, score, level, max_mothership_health, lives):
         '''
         The scoreboard is the menu at the bottom of the screen in game
 
-        Parameters:
-            canvas : object
-                the main canvas object where the scoreboard is displayed
-            player_health : int
-                the player's health at the current moment in the game
-            score : int
-                the players score at the current moment in the game
-            level : int
-                the level at the current moment in the game
+        Args:
+            canvas (object): the main canvas object where the scoreboard is displayed
+            player_health (int): the player's health at the current moment in the game
+            score (int): the players score at the current moment in the game
+            level (int): the level at the current moment in the game
+            max_mothership_health (int): the maximum mothership health (the health it spawns with)
+            lives (int): the number of lives the player currently has
         '''
         self.max_mothership_health = max_mothership_health
         self.destroyed = False
@@ -70,6 +69,7 @@ class Scoreboard:
         self.player_health = player_health
         self.score = score
         self.level = level
+        self.lives = lives
         self.WINDOW_WIDTH = self.canvas.winfo_reqwidth()
         self.WINDOW_HEIGHT = self.canvas.winfo_reqheight()
         self.background = canvas.create_rectangle(0,
@@ -84,14 +84,21 @@ class Scoreboard:
                                 fg="white",
                                 bg="#202020",
                                 width=5)
-        self.level_text.place(x=self.WINDOW_WIDTH/2 - 150, y=self.WINDOW_HEIGHT - self.HEIGHT + 15)
+        self.level_text.place(x=self.WINDOW_WIDTH/2 - 190, y=self.WINDOW_HEIGHT - self.HEIGHT + 15)
         # SCORE TEXT DISPLAY
         self.score_text = Label(canvas,
                                 text=f"Score\n{score}",
                                 font=(("Arial", 20, "bold")),
                                 fg="white",
                                 bg="#202020")
-        self.score_text.place(x=self.WINDOW_WIDTH/2 + 100, y=self.WINDOW_HEIGHT - self.HEIGHT + 15)
+        self.score_text.place(x=self.WINDOW_WIDTH/2 - 40, y=self.WINDOW_HEIGHT - self.HEIGHT + 15)
+        # LIVES TEXT DISPLAY
+        self.lives_text = Label(canvas,
+                                text=f"Lives\n{lives}",
+                                font=(("Arial", 20, "bold")),
+                                fg="white",
+                                bg="#202020")
+        self.lives_text.place(x=self.WINDOW_WIDTH/2 + 110, y=self.WINDOW_HEIGHT - self.HEIGHT + 15)
         # HEALTH BAR DISPLAY
         self.player_health_bar_background = self.canvas.create_rectangle(50,
                                      self.WINDOW_HEIGHT - self.HEIGHT + 30,

@@ -10,9 +10,8 @@ class Leaderboard:
         def sort_entries(entries):
             '''Bubble sort to sort the entries into descending order
 
-            Parameters:
-                entries : [[string, int, int]]
-                    an array that contains the leaderboard entries (name, level, score)
+            Args:
+                entries ([[string, int, int]]): an array that contains the leaderboard entries (name, level, score)
 
             Returns:
                 [[string, int, int]] : the sorted array of entries
@@ -52,11 +51,9 @@ class Leaderboard:
 
     def __init__(self, window, canvas):
         '''
-        Parameters:
-            window : object
-                the main tkinter window object
-            canvas : object
-                the main tkinter canvas object where the leaderboard is displayed
+        Args:
+            window (object): the main tkinter window object
+            canvas (object): the main tkinter canvas object where the leaderboard is displayed
         '''
         self.canvas = canvas
         self.window = window

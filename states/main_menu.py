@@ -10,9 +10,9 @@ from PIL import Image, ImageTk
 class MainMenu:
     def start_game(self, *args):
         '''This function handles the state swap between the main menu and the main game.'''
-        from states.main_game import MainGame
+        from states.difficulty import DifficultyMenu
         self.remove_assets()
-        MainGame(self.window, self.canvas, 1, 0)
+        DifficultyMenu(self.window, self.canvas)
 
     def open_leaderboard(self, *args):
         '''This function opens the leaderboard state and clears the screen'''
@@ -43,7 +43,7 @@ class MainMenu:
             data = data[0].split(",")
             self.remove_assets()
             from states.main_game import MainGame
-            MainGame(self.window, self.canvas, int(data[0]), int(data[1]))
+            MainGame(self.window, self.canvas, int(data[0]), int(data[1]), int(data[2]))
         except:
             print("Error loading save - No save file found.")
 
@@ -58,11 +58,9 @@ class MainMenu:
 
     def __init__(self, window, canvas):
         '''
-        Parameters:
-            window : object
-                the main tkinter window
-            canvas : object
-                the main tkinter canvas where the main menu will be drawn
+        Args:
+            window (object): the main tkinter window
+            canvas (object): the main tkinter canvas where the main menu will be drawn
         '''
         # Button Font - Unispace 36px
         # Creates the logo image of size 487x300, and places it in image1 on the canvas

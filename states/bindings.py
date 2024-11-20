@@ -45,7 +45,7 @@ class BindingsMenu:
     def get_bindings(self):
         '''
         Returns:
-            [string, string. string, string, string] : the characters/keys for the bindings
+            [string, string. string, string, string]: the characters/keys for the bindings
         '''
         bindings_file = open("data/bindings.txt", "r")
         data = []
@@ -62,11 +62,9 @@ class BindingsMenu:
 
     def __init__(self, window, canvas):
         '''
-        Parameters:
-            window : object
-                the main tkinter window object
-            canvas : object
-                the main tkinter canvas object
+        Args:
+            window (object): the main tkinter window object
+            canvas (object): the main tkinter canvas object
         '''
         self.canvas = canvas
         self.window = window

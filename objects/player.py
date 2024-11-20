@@ -28,11 +28,10 @@ class Player:
     def normalise(self, x, y):
         '''Returns the normalised version of the vector (x,y) so that it becomes a unit vector.
 
-        Parameters:
-            x : float
-                the x component of the vector
-            y : float
-                the y component of the vector
+        Args:
+            x (float): the x component of the vector
+            y (float): the y component of the vector
+
         Returns:
             [float, float] : the normalized version of the vector, where it will be a unit vector.
         '''

@@ -10,17 +10,15 @@ class Mothership():
 
     def shoot_turret(self, player, speed, size):
         '''
-        Parameters:
-            player : object
-                the player object where the bullet is travelling towards
-            speed : int
-                the speed that the bullet will travel once fired
-            size : int
-                the size of the bullet to be fired, measured in pixels
+        Shoots a bullet from self.coordinates to player.coordinates
+
+        Args:
+            player (Player): the player object where the bullet is travelling towards
+            speed (int): the speed that the bullet will travel once fired
+            size (int): the size of the bullet to be fired, measured in pixels
 
         Returns:
-            entity : Bullet
-                a new bullet object that is aimed towards the player's ship
+            entity (Bullet): a new bullet object that is aimed towards the player's ship
         '''
         turret_no = random.randint(1, 2)
         ship_pos = [0, 0]
@@ -46,9 +44,10 @@ class Mothership():
 
     def update(self, player_coordinates):
         '''
-        Parameters:
-            player_coordinates : [float, float]
-                the world coordinates of the player (not its screen position, as this is constant)
+        Updates the state of the mothership
+
+        Args:
+            player_coordinates ([float, float]): the world coordinates of the player (not its screen position, as this is constant)
         '''
         self.bullet_delay -= 1
         if(self.bullet_delay < 0):
@@ -60,15 +59,13 @@ class Mothership():
 
     def __init__(self, window, canvas, health, bullet_delay):
         '''
-        Parameters:
-            window : object
-                the main tkinter window
-            canvas : object
-                the main tkinter canvas
-            health : int
-                the health that the mothership will spawn in with
-            bullet_delay : int
-                the time in between firing the bullets at the player
+        Constructor for the Mothership object
+
+        Args:
+            window (object): the main tkinter window
+            canvas (object): the main tkinter canvas
+            health (int): the health that the mothership will spawn in with
+            bullet_delay (int): the time in between firing the bullets at the player
         '''
         self.window = window
         self.canvas = canvas
