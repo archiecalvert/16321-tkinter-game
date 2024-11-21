@@ -30,8 +30,8 @@ class Bullet:
             y (float): the y component of the vector
 
         Returns:
-            [float, float] : the normalized version of the vector, where it
-                             will be a unit vector.
+            [float, float]: the normalized version of the vector, where it
+                            will be a unit vector.
         '''
         # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
