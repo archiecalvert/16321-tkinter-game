@@ -5,6 +5,17 @@ Date: 2024-11-20
 Description: 
     This is the main file that should be run when wanting to play the game.
     It will create and configure the main tkinter window, and load in the main menu.
+    Context:
+        The game is a space-shooter game, where the players main goal is to defeat the main mothership whilst being persued
+        by the minion enemies.
+    Gameplay:
+        The main mothership is stationary and is armed with two turrets which repeatedly fire at the player, and also is protected
+        by minion ships that will persue the player.
+        The motherships health increases to an unlimited amount the more the player progresses (i.e. level number) and also the
+        number of minion enemies increases too, where it is capped at 15 enemies being spawned.
+    Difficulty:
+        In addition to the enemies getting tougher and having more health as the player progresses, the player also has the choice
+        to select the difficulty when beginning a game which determines how many lives the player should have.
 '''
 
 from tkinter import Tk, Canvas
@@ -68,6 +79,10 @@ def configure_window():
     # HOW TO ASSETS
     window.mothership_how_to = ImageTk.PhotoImage(Image.open("assets/mothership.png").resize((32*6, 16*6)))
     window.enemy_how_to = ImageTk.PhotoImage(Image.open("assets/enemy.png").resize((16*6, 16*6)))
+    
+    #SCOREBOARD
+    canvas.heart_icon_player_img = ImageTk.PhotoImage(Image.open("assets/hearticon.png").resize((56, 56)))
+    canvas.heart_icon_enemy_img = ImageTk.PhotoImage(Image.open("assets/hearticonenemy.png").resize((56, 56)))
 
 
 window = Tk()

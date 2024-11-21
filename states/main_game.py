@@ -5,6 +5,7 @@ Date: 2024-11-20
 Description: 
     This file allows for a game object (MainGame) to be instantiated and will run in a loop until the game finishes.
     It takes in the main tkinter window and will generate the enemies, player and handle keyboard inputs.
+    Additionally, the number of enemies increases as higher levels are reached, allowing for more dynamic gameplay.
 '''
 
 from objects.player import Player
@@ -61,19 +62,24 @@ class MainGame:
         MainMenu(self.window, self.canvas)
 
     def write_save(self):
+        '''
+        When called, this will save the current state of the game, where it will keep track of:
+            - The current level
+            - The current score
+            - The current number of lives
+            
+        This data is stored in the "save.txt" file and can be reloaded at any point.
+        '''
         save_file = open("data/save.txt", "w")
         save_file.write(f"{self.level},{self.score},{self.lives}")
         save_file.close()
 
-    def save_and_quit(self):
-        self.write_save()
-        self.quit_to_menu()
-
     def toggle_pause_graphics(self):
-        '''Support function for the pause functionality. It will hide/load the graphics for the menu'''
+        '''Helper function for the pause functionality. It will hide/load the graphics for the menu'''
         if self.game_state == "death":
             return
         if self.pause:
+            self.pause_graphics_active = True
             self.pause_title = self.canvas.create_image(self.WINDOW_WIDTH/2,
                                                         200,
                                                         image=self.window.paused_title,
@@ -87,12 +93,15 @@ class MainGame:
                                       command=self.write_save)
             self.save_button.place(x=self.WINDOW_WIDTH/2 - 300, y=400)
         else:
-            self.canvas.delete(self.pause_title)
-            self.main_menu_button.destroy()
-            self.save_button.destroy()
+            if self.pause_title is not None:
+                self.canvas.delete(self.pause_title)
+                self.main_menu_button.destroy()
+                self.save_button.destroy()
+                self.pause_graphics_active = False
 
-    def check_intersecting(self, rectangle_1_coords, rectangle_1_dimensions,
-                           rectangle_2_coords, rectangle_2_dimensions):
+    def check_intersecting(
+            self, rectangle_1_coords, rectangle_1_dimensions,
+            rectangle_2_coords, rectangle_2_dimensions):
         ''' Checks to see if rectangle_1 and rectangle_2 are intersecting based on the AABB method.
             Coordinates are in terms of screen position, not world position
 
@@ -146,10 +155,10 @@ class MainGame:
                                            bullet_coords,
                                            bullet_dimensions) and not bullet.ignore_enemies):
                     self.canvas.delete(bullet.sprite)
-                    # Avoids an error
+                    # Avoids an error that slows down the game.
                     try:
                         self.bullets.remove(bullet)
-                    except:
+                    except Exception:
                         pass
                     enemy.health -= self.player_damage
                     self.score += 100
@@ -221,7 +230,7 @@ class MainGame:
             return
         self.player.move_player(event)
         self.game_state = "in_game"
-        if event.char.lower() == "p":
+        if event.char.lower() == "p" and self.boss_key_state is False:
             self.pause = not self.pause
             self.toggle_pause_graphics()
         # CHEAT CODES
@@ -253,19 +262,25 @@ class MainGame:
             self.mothership = None
         # BOSS KEY
         if event.char.lower() == "b":
-            if not self.boss_key_state:
-                # when the boss key is toggled on
-                self.boss_key_state = True
-                self.pause = True
-                self.boss_key_image = self.canvas.create_image(0,
-                                                               0,
-                                                               image=self.window.boss_key_img,
-                                                               anchor="nw")
-            else:
-                # when the boss key is toggled off
-                self.pause = True
-                self.boss_key_state = False
-                self.canvas.delete(self.boss_key_image)
+            if not self.pause_graphics_active:
+                if not self.boss_key_state:
+                    # when the boss key is toggled on
+                    self.boss_key_state = True
+                    self.scoreboard.hide_graphics()
+                    self.pause = True
+                    self.boss_key_image = self.canvas.create_image(0,
+                                                                0,
+                                                                image=self.window.boss_key_img,
+                                                                anchor="nw")
+                    
+                    self.canvas.tag_raise(self.boss_key_image)
+                else:
+                    # when the boss key is toggled off
+                    self.toggle_pause_graphics()
+                    self.scoreboard.show_graphics()
+                    self.pause = True
+                    self.boss_key_state = False
+                    self.canvas.delete(self.boss_key_image)
 
     def handle_mouse_input(self, event):
         '''The main event handler for the mouse
@@ -291,6 +306,7 @@ class MainGame:
             count += 1
 
     def reset_game(self):
+        '''Resets the game by clearing the screen and creating a new instance of this class at the next level'''
         # WHEN THE LEVEL IS COMPLETE
         self.game_state = "level_success"
         self.pause = True
@@ -393,6 +409,8 @@ class MainGame:
 
     def __init__(self, window, canvas, level, current_score, lives):
         '''
+        The constructor for the MainGame class
+
         Args:
             window (object): the main tkinter window object which holds the canvas
             canvas (object): the main tkinter canvas where all of the game will be drawn
@@ -415,6 +433,10 @@ class MainGame:
         self.canvas = canvas
         self.canvas.delete("all")
         self.get_mouse_binds()
+        self.pause_title = None
+        self.save_button = None
+        self.pause_graphics_active = False
+        self.main_menu_button = None
         # Creates stars and distributes them randomly on screen
         for i in range(self.STAR_COUNT):
             x = random.randint(-self.WINDOW_WIDTH * 4, self.WINDOW_WIDTH * 4)

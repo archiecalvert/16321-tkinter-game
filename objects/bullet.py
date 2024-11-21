@@ -1,3 +1,13 @@
+'''
+File name: enemy.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file holds the class for the minion enemies.
+    They follow the player around the screen and fire repeatedly at them.
+    In addition to this, the amount of enemies spawned is linked to the current level the user is on, icreasing difficulty.
+'''
+
 class Bullet:
     BULLET_WIDTH = 5
     BULLET_HEIGHT = 5

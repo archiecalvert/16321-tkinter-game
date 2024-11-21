@@ -1,7 +1,17 @@
+'''
+File name: game_over.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This menu appears when the player has died, and has run out of lives completely.
+    It will then also prompt the user to enter their name so it can be added to the leaderboard.
+'''
+
 from tkinter import Entry, Label, Button
 
 class GameOverMenu:
     def return_to_menu(self):
+        '''Writes the necessary data to the leaderboard and remove the assets from the screen.'''
         self.write_data()
         # Imported here to stop circular import error
         from states.main_menu import MainMenu
@@ -26,6 +36,7 @@ class GameOverMenu:
 
     def __init__(self, window, canvas, score, level):
         '''
+        Constructor for the GameOver object
         Args:
             window (object): the main tkinter window object
             canvas (object): the main tkinter canvas object

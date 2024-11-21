@@ -1,3 +1,12 @@
+'''
+File name: difficulty.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This is a file that creates a "Difficulty" state that allows for the user to select how difficult they want their new game to be.
+    It creates three buttons for selecting the difficulty level, and will create a new game object with the respective lives.
+'''
+
 from tkinter import Button, Label
 
 

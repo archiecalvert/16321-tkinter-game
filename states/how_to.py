@@ -1,11 +1,22 @@
+'''
+File name: how_to.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file holds an object that creates the window for the "How to" menu.
+    It shows the user how to play the game, and offers a hint on how to activate cheat codes.
+'''
+
 from tkinter import Label, Button
 
 
 class HowToMenu:
+    """Main class for the "How To" menu. It will unload itself when the main menu button is pressed."""
     mothership_content = "The main target is the mothership.\nIt fires the fastest and has the most health!\nTo progress to the next level, you need to defeat the ship!"
     enemy_content = "These are the secondary targets. \nThey increase in numbers the more you progress, and \nwill follow you around space to shoot you down!"
     hint_content = "HINT: if you feel outnumbered, refer back to this hint."
     def return_to_menu(self):
+        '''Will return to the Main Menu by destroying all of the assets on screen and creating a new instance of MainMenu'''
         self.mothership_text.destroy()
         self.enemy_text.destroy()
         self.main_menu_button.destroy()
@@ -16,6 +27,8 @@ class HowToMenu:
 
     def __init__(self, window, canvas):
         '''
+        The constructor for the How To menu
+
         Args:
             window (object): the main tkinter window object
             canvas (object): the main tkinter canvas object

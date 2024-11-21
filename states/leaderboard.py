@@ -16,7 +16,7 @@ class Leaderboard:
     def load_leaderboard_data(self):
         '''Loads leaderboard data from "leaderboard.txt" and adds it to an array.'''
         def sort_entries(entries):
-            '''Bubble sort to sort the entries into descending order
+            '''Bubble sort algorithm to sort the entries into descending order
 
             Args:
                 entries ([[string, int, int]]): an array that contains the leaderboard entries (name, level, score)
@@ -41,6 +41,7 @@ class Leaderboard:
             loaded_data.append(line.split(","))
         leaderboard_file.close()
         data = []
+        # Puts the loaded data into an array
         for i in range(len(loaded_data)):
             data.append([loaded_data[i][0], int(loaded_data[i][1]), int(loaded_data[i][2].replace("\n", ""))])
         sorted_data = sort_entries(data)
@@ -60,6 +61,8 @@ class Leaderboard:
 
     def __init__(self, window, canvas):
         '''
+        The constructor for the leaderboard
+
         Args:
             window (object): the main tkinter window object
             canvas (object): the main tkinter canvas object where the leaderboard is displayed
@@ -113,7 +116,7 @@ class Leaderboard:
             # name entry
             self.entries.append(Label(self.canvas,
                                       width=15,
-                                      text=str(data[i][0]),
+                                      text=f"{i+1}. {str(data[i][0])}",
                                       fg="white",
                                       bg="#303030",
                                       font=("Arial", 20, "bold")))

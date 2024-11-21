@@ -61,6 +61,8 @@ class MainMenu:
 
     def __init__(self, window, canvas):
         '''
+        The constructor for the MainMenu object.
+
         Args:
             window (object): the main tkinter window
             canvas (object): the main tkinter canvas where the main menu will be drawn

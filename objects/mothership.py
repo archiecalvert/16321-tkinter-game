@@ -1,3 +1,12 @@
+'''
+File name: mothership.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This is the main enemy in the game.
+    When it is defeated, the level will end and continue to the next.
+'''
+
 import random
 from objects.bullet import Bullet
 
@@ -44,7 +53,7 @@ class Mothership():
 
     def update(self, player_coordinates):
         '''
-        Updates the state of the mothership
+        Updates the state of the mothership, including its bullet timing and screen position
 
         Args:
             player_coordinates ([float, float]): the world coordinates of the player (not its screen position, as this is constant)
@@ -72,6 +81,7 @@ class Mothership():
         self.bullet_delay = self.bullet_delay_store = bullet_delay
         # Places the ship in the middle of the screen horizontally, and at the top of the screen
         self.coordinates = [(self.window.winfo_reqwidth() - self.WIDTH)/2, 0]
+        self.max_health = health
         self.health = health
         self.sprite = self.canvas.create_image((self.canvas.winfo_reqwidth() - self.WIDTH)/2,
                                                400 - self.HEIGHT/2,

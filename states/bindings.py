@@ -1,6 +1,13 @@
+'''
+File name: bindings.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This state allows for the player to enter their custom key binds for the game.
+    When the player submits their values, it will check to see if the entered value lies in the valid lists.
+'''
+
 from tkinter import Label, Button, Entry, OptionMenu
-valid_keys = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'up', 'down', 'left', 'right']
-valid_mouse_buttons = ["left", "right"]
 
 
 class BindingsMenu:
@@ -9,8 +16,13 @@ class BindingsMenu:
     left = ""
     right = ""
     shoot = ""
-
+    valid_keys = ['a', 'b', 'c', 'd', 'e', 'f', 'g',
+                  'h', 'i', 'j', 'k', 'l', 'm', 'n',
+                  'o', 'p', 'q', 'r', 's', 't', 'u',
+                  'v', 'w', 'x', 'y', 'z', 'up', 'down', 'left', 'right']
+    valid_mouse_buttons = ["left", "right"]
     def return_to_menu(self):
+        '''Removes all of the assets from the screen and creates a new MainMenu instance'''
         self.canvas.delete("all")
         self.main_menu_button.destroy()
         self.up_entry.destroy()
@@ -24,12 +36,13 @@ class BindingsMenu:
         MainMenu(self.window, self.canvas)
 
     def write_bindings(self):
+        '''Writes the key bindings from the Entry boxes and validates them. If valid, it writes them to "bindings.txt".'''
         # checks to see if the inputs are all valid
-        if(self.up_entry.get().strip().lower() in valid_keys and
-           self.down_entry.get().strip().lower() in valid_keys and
-           self.left_entry.get().strip().lower() in valid_keys and
-           self.right_entry.get().strip().lower() in valid_keys and
-           self.shoot_entry.get().strip().lower() in valid_mouse_buttons):
+        if(self.up_entry.get().strip().lower() in self.valid_keys and
+           self.down_entry.get().strip().lower() in self.valid_keys and
+           self.left_entry.get().strip().lower() in self.valid_keys and
+           self.right_entry.get().strip().lower() in self.valid_keys and
+           self.shoot_entry.get().strip().lower() in self.valid_mouse_buttons):
             binding_file = open("data/bindings.txt", "w")
             # Formats and writes the data for the bindings to the binding file
             binding_file.write(f"{self.up_entry.get().strip().lower()}\n")
@@ -44,6 +57,8 @@ class BindingsMenu:
 
     def get_bindings(self):
         '''
+        Reads the bindings from "bindings.txt" and returns them as a list.
+
         Returns:
             [string, string. string, string, string]: the characters/keys for the bindings
         '''
@@ -62,6 +77,8 @@ class BindingsMenu:
 
     def __init__(self, window, canvas):
         '''
+        Constructor for the BindingsMenu object
+
         Args:
             window (object): the main tkinter window object
             canvas (object): the main tkinter canvas object

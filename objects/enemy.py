@@ -1,3 +1,13 @@
+'''
+File name: enemy.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file holds the class for the minion enemies.
+    They follow the player around the screen and fire repeatedly at them.
+    In addition to this, the amount of enemies spawned is linked to the current level the user is on, icreasing difficulty.
+'''
+
 import random
 from tkinter import Tk, Canvas, PhotoImage
 from PIL import Image, ImageTk
@@ -38,8 +48,7 @@ class Enemy:
             size (int): the size the bullet will spawn, measured in pixels
 
         Returns:
-            entity : object
-                the bullet object that is aimed at the player
+            entity (object): the bullet object that is aimed at the player
         '''
         # The ships position in the world (offset by the players)
         ship_pos = [self.canvas.coords(self.sprite)[0] + self.player.coordinates[0],
@@ -58,6 +67,13 @@ class Enemy:
         return entity
 
     def move_self(self):
+        '''
+        Function that determines where the enemy should end up after the function has been executed.
+        
+        It determines this by checking where it is positioned relative to the players position (e.g, if it's above, then it should go down)
+        The acceleration change is determined by a random number which stops enemies bunching up, and makes some enemies harder to shoot.
+        This also makes use of acceleration which provides the enemy with fluid movement, rather than just a position.
+        '''
         # using acceleration makes the movement more floaty
         player_screen_coordinates = self.canvas.coords(self.player.sprite)
         self_screen_coordinates = self.canvas.coords(self.sprite)

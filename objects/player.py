@@ -1,3 +1,12 @@
+'''
+File name: player.py
+Author: Archie Calvert
+Date: 2024-11-20
+Description: 
+    This file is the Player object. It is always in the middle of the screen when in game, and holds a variable for its world coordinates.
+    The world coordinates variable is used throughout the program to offset every other asset in game.
+'''
+
 import math
 import os
 from objects.bullet import Bullet
@@ -14,6 +23,7 @@ class Player:
     coordinates = [0, 0]
 
     def get_bindings(self):
+        '''Gets the key bindings from the "bindings.txt" file and stores them in their respective variables'''
         bindings_file = open("data/bindings.txt", "r")
         data = []
         for line in bindings_file:
@@ -43,6 +53,9 @@ class Player:
         return [x/magnitude, y/magnitude]
 
     def move_player(self, event):
+        '''
+        It takes in the keyboard inputs and sets the acceleration based on its corresponding button press.
+        Called by the main input function in the MainGame class.'''
         # using acceleration makes the movement more smoother/fluid
         # movement keys
         if(event.char.lower() == self.up_key or
@@ -59,6 +72,10 @@ class Player:
             self.acceleration[0] = 1
 
     def update(self):
+        '''
+        Changes the players world position, which is accessed by every other world entity and is used as an offset.
+        Called every single frame provided that the game is not paused.
+        '''
         self.velocity[0] += self.acceleration[0]
         self.velocity[1] += self.acceleration[1]
 
@@ -72,6 +89,13 @@ class Player:
         self.coordinates[1] += self.velocity[1]
 
     def __init__(self, window, canvas):
+        '''
+        Constructor for the player object
+
+        Args:
+            window (object): The main tkinter window
+            canvas (object): The main tkinter canvas that the player will be drawn to
+        '''
         self.window = window
         self.canvas = canvas
         self.get_bindings()
