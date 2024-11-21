@@ -36,7 +36,7 @@ class Bullet:
         # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
         # Avoids division by zero error
-        if(magnitude == 0):
+        if (magnitude == 0):
             return [0, 0]
         return [x/magnitude, y/magnitude]
 
@@ -62,7 +62,8 @@ class Bullet:
 
     def __init__(
             self, window, canvas, origin, target, speed, size, damage, colour):
-        '''Origin and target are in terms of world position, not screen position
+        '''
+        Origin and target are in terms of world position, not screen position
 
         Args:
             window (object): the main tkinter game window

@@ -52,7 +52,7 @@ class Player:
         # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
         # Avoids division by zero error
-        if(magnitude == 0):
+        if (magnitude == 0):
             return [0, 0]
         return [x/magnitude, y/magnitude]
 
@@ -64,16 +64,16 @@ class Player:
         '''
         # using acceleration makes the movement more smoother/fluid
         # movement keys
-        if(event.char.lower() == self.up_key or
+        if (event.char.lower() == self.up_key or
            event.keysym.lower() == self.up_key):
             self.acceleration[1] = -1
-        if(event.char.lower() == self.left_key or
+        if (event.char.lower() == self.left_key or
            event.keysym.lower() == self.left_key):
             self.acceleration[0] = -1
-        if(event.char.lower() == self.down_key or
+        if (event.char.lower() == self.down_key or
            event.keysym.lower() == self.down_key):
             self.acceleration[1] = 1
-        if(event.char.lower() == self.right_key or
+        if (event.char.lower() == self.right_key or
            event.keysym.lower() == self.right_key):
             self.acceleration[0] = 1
 

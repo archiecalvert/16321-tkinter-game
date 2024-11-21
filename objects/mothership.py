@@ -39,7 +39,7 @@ class Mothership():
         window_width = self.canvas.winfo_reqwidth()
         window_height = self.canvas.winfo_reqheight()
         # choses the side the bullet will fire from (left/right)
-        if(turret_no == 1):
+        if (turret_no == 1):
             ship_pos[0] = (self.canvas.coords(self.sprite)[0] +
                            30 + player.coordinates[0])
             ship_pos[1] = (self.canvas.coords(self.sprite)[1] +
@@ -72,7 +72,7 @@ class Mothership():
                                                  position, as this is constant)
         '''
         self.bullet_delay -= 1
-        if(self.bullet_delay < 0):
+        if (self.bullet_delay < 0):
             self.bullet_delay = self.bullet_delay_store
         # Moves the ship relative to the player coordinates
         self.canvas.coords(self.sprite,

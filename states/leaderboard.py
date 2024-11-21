@@ -7,8 +7,6 @@ Description:
     for the user to navigate the game.
 '''
 
-import os
-import sys
 from tkinter import Label, Button
 
 
@@ -122,7 +120,7 @@ class Leaderboard:
         data = self.load_leaderboard_data()
         self.entries = []
         # limits the leaderboard to the top 10 players
-        if(len(data) > 10):
+        if (len(data) > 10):
             entries_length = 10
         else:
             entries_length = len(data)

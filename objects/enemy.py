@@ -40,7 +40,7 @@ class Enemy:
         # Uses pythagoras to get the size of the vector
         magnitude = (x**2 + y**2)**0.5
         # Avoids division by zero error
-        if(magnitude == 0):
+        if (magnitude == 0):
             return [0, 0]
         return [x/magnitude, y/magnitude]
 
@@ -92,16 +92,16 @@ class Enemy:
         player_screen_coordinates = self.canvas.coords(self.player.sprite)
         self_screen_coordinates = self.canvas.coords(self.sprite)
         # checks to see if the enemy is left of the player
-        if(self_screen_coordinates[0] < player_screen_coordinates[0]):
+        if (self_screen_coordinates[0] < player_screen_coordinates[0]):
             self.acceleration[0] = self.acceleration_change
         # checks to see if the enemy is below the player
-        if(self_screen_coordinates[1] < player_screen_coordinates[1]):
+        if (self_screen_coordinates[1] < player_screen_coordinates[1]):
             self.acceleration[1] = self.acceleration_change
         # checks to see if the enemy is right of the player
-        if(self_screen_coordinates[0] > player_screen_coordinates[0]):
+        if (self_screen_coordinates[0] > player_screen_coordinates[0]):
             self.acceleration[0] = -self.acceleration_change
         # checks to see if the enemy is above the player
-        if(self_screen_coordinates[1] > player_screen_coordinates[1]):
+        if (self_screen_coordinates[1] > player_screen_coordinates[1]):
             self.acceleration[1] = -self.acceleration_change
 
         self.velocity[0] += self.acceleration[0]
@@ -126,7 +126,7 @@ class Enemy:
         can shoot
         '''
         self.bullet_delay -= 1
-        if(self.bullet_delay < 0):
+        if (self.bullet_delay < 0):
             self.bullet_delay = self.bullet_delay_store
         self.move_self()
 

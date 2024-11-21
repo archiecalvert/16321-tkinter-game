@@ -72,7 +72,7 @@ class DifficultyMenu:
         self.WINDOW_WIDTH = self.canvas.winfo_reqwidth()
         self.WINDOW_HEIGHT = self.canvas.winfo_reqheight()
         self.info_text = Label(canvas,
-                               text=f"Select a difficulty level",
+                               text="Select a difficulty level",
                                font=(("Arial", 20, "bold")),
                                fg="white",
                                bg="black",)

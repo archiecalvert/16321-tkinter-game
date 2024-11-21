@@ -9,7 +9,7 @@ Description:
     entered value lies in the valid lists.
 '''
 
-from tkinter import Label, Button, Entry, OptionMenu
+from tkinter import Label, Button, Entry
 
 
 class BindingsMenu:
@@ -47,7 +47,7 @@ class BindingsMenu:
         them. If valid, it writes them to "bindings.txt"
         '''
         # checks to see if the inputs are all valid
-        if(self.up_entry.get().strip().lower() in self.VALID_KEYS and
+        if (self.up_entry.get().strip().lower() in self.VALID_KEYS and
            self.down_entry.get().strip().lower() in self.VALID_KEYS and
            self.left_entry.get().strip().lower() in self.VALID_KEYS and
            self.right_entry.get().strip().lower() in self.VALID_KEYS and

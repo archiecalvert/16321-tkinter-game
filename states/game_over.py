@@ -34,7 +34,7 @@ class GameOverMenu:
         Writes the users data to the "leaderboard.txt data file if
         the name is entered
         '''
-        if(self.name_input.get() == ""):
+        if (self.name_input.get() == ""):
             return
         leaderboard_file = open("data/leaderboard.txt", "a")
         leaderboard_file.write(

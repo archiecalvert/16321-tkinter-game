@@ -63,7 +63,7 @@ class MainMenu:
                      int(data[0]),
                      int(data[1]),
                      int(data[2]))
-        except:
+        except Exception:
             print("Error loading save - No save file found.")
 
     def remove_assets(self):
