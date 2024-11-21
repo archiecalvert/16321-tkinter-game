@@ -2,9 +2,12 @@
 File name: difficulty.py
 Author: Archie Calvert
 Date: 2024-11-20
-Description: 
-    This is a file that creates a "Difficulty" state that allows for the user to select how difficult they want their new game to be.
-    It creates three buttons for selecting the difficulty level, and will create a new game object with the respective lives.
+Description:
+    This is a file that creates a "Difficulty" state that allows for
+    the user to select how difficult they want their new game to be.
+
+    It creates three buttons for selecting the difficulty level, and
+    will create a new game object with the respective lives.
 '''
 
 from tkinter import Button, Label
@@ -22,7 +25,8 @@ class DifficultyMenu:
         '''Starts the game with the selected difficulty level
 
         Args:
-            difficulty (str): The selected difficulty level ("easy", "medium", or "hard")
+            difficulty (str): The selected difficulty level
+                              ("easy", "medium", or "hard")
         '''
         # Imported here to stop circular import error
         self.destroy()
@@ -46,8 +50,7 @@ class DifficultyMenu:
                          level=1,
                          current_score=0,
                          lives=1)
-        return
-   
+
     def __init__(self, window, canvas):
         '''
         The constructor for the difficulty window
@@ -65,24 +68,26 @@ class DifficultyMenu:
                                font=(("Arial", 20, "bold")),
                                fg="white",
                                bg="black",)
-        self.info_text.place(x=self.WINDOW_WIDTH/2 - 150, y=200)
+        self.info_text.place(x=self.WINDOW_WIDTH/2 - 150,
+                             y=200)
         self.easy_button = Button(self.canvas,
                                   image=self.window.easy_btn_img,
                                   anchor="center",
                                   command=lambda: self.enter_game("easy"),
                                   borderwidth=0)
-        self.easy_button.place(x=self.canvas.winfo_reqwidth()/2 - 62 - 125 - 25, y=self.WINDOW_HEIGHT/2)
+        self.easy_button.place(x=self.canvas.winfo_reqwidth()/2 - 212,
+                               y=self.WINDOW_HEIGHT/2)
         self.medium_button = Button(self.canvas,
                                     image=self.window.medium_btn_img,
                                     anchor="center",
                                     command=lambda: self.enter_game("medium"),
                                     borderwidth=0)
-        self.medium_button.place(x=self.canvas.winfo_reqwidth()/2 - 62, y=self.WINDOW_HEIGHT/2)
+        self.medium_button.place(x=self.canvas.winfo_reqwidth()/2 - 62,
+                                 y=self.WINDOW_HEIGHT/2)
         self.hard_button = Button(self.canvas,
                                   image=self.window.hard_btn_img,
                                   anchor="center",
                                   command=lambda: self.enter_game("hard"),
                                   borderwidth=0)
-        self.hard_button.place(x=self.canvas.winfo_reqwidth()/2 - 62 + 150, y=self.WINDOW_HEIGHT/2)
-                                  
-        
+        self.hard_button.place(x=self.canvas.winfo_reqwidth()/2 + 88,
+                               y=self.WINDOW_HEIGHT/2)

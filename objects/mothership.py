@@ -2,7 +2,7 @@
 File name: mothership.py
 Author: Archie Calvert
 Date: 2024-11-20
-Description: 
+Description:
     This is the main enemy in the game.
     When it is defeated, the level will end and continue to the next.
 '''
@@ -22,28 +22,35 @@ class Mothership():
         Shoots a bullet from self.coordinates to player.coordinates
 
         Args:
-            player (Player): the player object where the bullet is travelling towards
+            player (Player): the player object where the bullet is travelling
+                             towards
             speed (int): the speed that the bullet will travel once fired
             size (int): the size of the bullet to be fired, measured in pixels
 
         Returns:
-            entity (Bullet): a new bullet object that is aimed towards the player's ship
+            entity (Bullet): a new bullet object that is aimed towards the
+                             player's ship
         '''
         turret_no = random.randint(1, 2)
         ship_pos = [0, 0]
         window_width = self.canvas.winfo_reqwidth()
         window_height = self.canvas.winfo_reqheight()
-        # Selects whether the bullet will be fired from the left or right side of the ship
+        # choses the side the bullet will fire from (left/right)
         if(turret_no == 1):
-            ship_pos[0] = self.canvas.coords(self.sprite)[0] + 30 + player.coordinates[0]
-            ship_pos[1] = self.canvas.coords(self.sprite)[1] + player.coordinates[1] + 50
+            ship_pos[0] = (self.canvas.coords(self.sprite)[0] +
+                           30 + player.coordinates[0])
+            ship_pos[1] = (self.canvas.coords(self.sprite)[1] +
+                           player.coordinates[1] + 50)
         else:
-            ship_pos[0] = self.canvas.coords(self.sprite)[0] + 290 + player.coordinates[0]
-            ship_pos[1] = self.canvas.coords(self.sprite)[1] + player.coordinates[1] + 50
+            ship_pos[0] = (self.canvas.coords(self.sprite)[0] +
+                           290 + player.coordinates[0])
+            ship_pos[1] = (self.canvas.coords(self.sprite)[1] +
+                           player.coordinates[1] + 50)
         entity = Bullet(window=self.window,
                         canvas=self.canvas,
                         origin=ship_pos,
-                        target=[player.coordinates[0] + window_width/2, player.coordinates[1] + window_height/2],
+                        target=[player.coordinates[0] + window_width/2,
+                                player.coordinates[1] + window_height/2],
                         speed=speed,
                         size=size,
                         damage=10,
@@ -53,10 +60,13 @@ class Mothership():
 
     def update(self, player_coordinates):
         '''
-        Updates the state of the mothership, including its bullet timing and screen position
+        Updates the state of the mothership, including its bullet timing
+        and screen position
 
         Args:
-            player_coordinates ([float, float]): the world coordinates of the player (not its screen position, as this is constant)
+            player_coordinates ([float, float]): the world coordinates of
+                                                 the player (not its screen
+                                                 position, as this is constant)
         '''
         self.bullet_delay -= 1
         if(self.bullet_delay < 0):
@@ -74,16 +84,19 @@ class Mothership():
             window (object): the main tkinter window
             canvas (object): the main tkinter canvas
             health (int): the health that the mothership will spawn in with
-            bullet_delay (int): the time in between firing the bullets at the player
+            bullet_delay (int): the time in between firing the bullets at
+                                the player
         '''
         self.window = window
         self.canvas = canvas
-        self.bullet_delay = self.bullet_delay_store = bullet_delay
-        # Places the ship in the middle of the screen horizontally, and at the top of the screen
+        self.bullet_delay = self.bullet_delay_store
+        self.bullet_delay_store = bullet_delay
+        # Places the ship in the middle, and at the top of the screen
         self.coordinates = [(self.window.winfo_reqwidth() - self.WIDTH)/2, 0]
         self.max_health = health
         self.health = health
-        self.sprite = self.canvas.create_image((self.canvas.winfo_reqwidth() - self.WIDTH)/2,
-                                               400 - self.HEIGHT/2,
-                                               image=self.window.mothership_image,
-                                               anchor="nw")
+        self.sprite = self.canvas.create_image(
+            (self.canvas.winfo_reqwidth() - self.WIDTH)/2,
+            400 - self.HEIGHT/2,
+            image=self.window.mothership_image,
+            anchor="nw")

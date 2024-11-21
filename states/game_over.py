@@ -2,16 +2,22 @@
 File name: game_over.py
 Author: Archie Calvert
 Date: 2024-11-20
-Description: 
-    This menu appears when the player has died, and has run out of lives completely.
-    It will then also prompt the user to enter their name so it can be added to the leaderboard.
+Description:
+    This menu appears when the player has died, and has
+    run out of lives completely.
+    It will then also prompt the user to enter their name
+    so it can be added to the leaderboard.
 '''
 
 from tkinter import Entry, Label, Button
 
+
 class GameOverMenu:
     def return_to_menu(self):
-        '''Writes the necessary data to the leaderboard and remove the assets from the screen.'''
+        '''
+        Writes the necessary data to the leaderboard and remove the
+        assets from the screen.
+        '''
         self.write_data()
         # Imported here to stop circular import error
         from states.main_menu import MainMenu
@@ -19,11 +25,15 @@ class GameOverMenu:
         MainMenu(self.window, self.canvas)
 
     def write_data(self):
-        '''Writes the users data to the "leaderboard.txt data file if the name is entered'''
+        '''
+        Writes the users data to the "leaderboard.txt data file if
+        the name is entered
+        '''
         if(self.name_input.get() == ""):
             return
         leaderboard_file = open("data/leaderboard.txt", "a")
-        leaderboard_file.write(f"{self.name_input.get()}, {self.level}, {self.score}\n")
+        leaderboard_file.write(
+            f"{self.name_input.get()}, {self.level}, {self.score}\n")
         leaderboard_file.close()
         print("Written to file")
 
@@ -64,8 +74,10 @@ class GameOverMenu:
         self.name_title.place(x=self.canvas.winfo_reqwidth()/2 - 13,
                               y=150,
                               anchor="center")
-        self.name_input.place(x=self.canvas.winfo_reqwidth()/2 - 117, y=200)
+        self.name_input.place(x=self.canvas.winfo_reqwidth()/2 - 117,
+                              y=200)
         self.continue_button = Button(canvas,
                                       image=self.window.continue_btn_img,
                                       command=self.return_to_menu)
-        self.continue_button.place(x=self.canvas.winfo_reqwidth()/2 - 125, y=400)
+        self.continue_button.place(x=self.canvas.winfo_reqwidth()/2 - 125,
+                                   y=400)

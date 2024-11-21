@@ -2,9 +2,11 @@
 File name: bindings.py
 Author: Archie Calvert
 Date: 2024-11-20
-Description: 
-    This state allows for the player to enter their custom key binds for the game.
-    When the player submits their values, it will check to see if the entered value lies in the valid lists.
+Description:
+    This state allows for the player to enter their custom key binds
+    for the game.
+    When the player submits their values, it will check to see if the
+    entered value lies in the valid lists.
 '''
 
 from tkinter import Label, Button, Entry, OptionMenu
@@ -21,8 +23,12 @@ class BindingsMenu:
                   'o', 'p', 'q', 'r', 's', 't', 'u',
                   'v', 'w', 'x', 'y', 'z', 'up', 'down', 'left', 'right']
     valid_mouse_buttons = ["left", "right"]
+
     def return_to_menu(self):
-        '''Removes all of the assets from the screen and creates a new MainMenu instance'''
+        '''
+        Removes all of the assets from the screen and creates a
+        new MainMenu instance
+        '''
         self.canvas.delete("all")
         self.main_menu_button.destroy()
         self.up_entry.destroy()
@@ -36,7 +42,10 @@ class BindingsMenu:
         MainMenu(self.window, self.canvas)
 
     def write_bindings(self):
-        '''Writes the key bindings from the Entry boxes and validates them. If valid, it writes them to "bindings.txt".'''
+        '''
+        Writes the key bindings from the Entry boxes and validates
+        them. If valid, it writes them to "bindings.txt"
+        '''
         # checks to see if the inputs are all valid
         if(self.up_entry.get().strip().lower() in self.valid_keys and
            self.down_entry.get().strip().lower() in self.valid_keys and
@@ -60,7 +69,8 @@ class BindingsMenu:
         Reads the bindings from "bindings.txt" and returns them as a list.
 
         Returns:
-            [string, string. string, string, string]: the characters/keys for the bindings
+            [string, string. string, string, string]: the characters/keys
+                                                      for the bindings
         '''
         bindings_file = open("data/bindings.txt", "r")
         data = []
@@ -96,53 +106,61 @@ class BindingsMenu:
                                   pady=20,
                                   padx=20,
                                   width=7)
-        self.control_text.place(x=self.canvas.winfo_reqwidth()/2 - 150, y=220)
+        self.control_text.place(x=self.canvas.winfo_reqwidth()/2 - 150,
+                                y=220)
         self.up_entry = Entry(canvas,
                               bg="#202020",
                               fg="white",
                               font=("Arial", 15, "bold"),
                               borderwidth=0,
                               width=5)
-        self.up_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=242)
+        self.up_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                            y=242)
         self.down_entry = Entry(canvas,
                                 bg="#202020",
                                 fg="white",
                                 font=("Arial", 15, "bold"),
                                 borderwidth=0,
                                 width=5)
-        self.down_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=288)
+        self.down_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                              y=288)
         self.left_entry = Entry(canvas,
                                 bg="#202020",
                                 fg="white",
                                 font=("Arial", 15, "bold"),
                                 borderwidth=0,
                                 width=5)
-        self.left_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=336)
+        self.left_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                              y=336)
         self.right_entry = Entry(canvas,
                                  bg="#202020",
                                  fg="white",
                                  font=("Arial", 15, "bold"),
                                  borderwidth=0,
                                  width=5)
-        self.right_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=383)
+        self.right_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                               y=383)
         self.shoot_entry = Entry(canvas,
                                  bg="#202020",
                                  fg="white",
                                  font=("Arial", 15, "bold"),
                                  borderwidth=0,
                                  width=5)
-        self.shoot_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=436)
+        self.shoot_entry.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                               y=436)
 
         self.main_menu_button = Button(self.canvas,
                                        image=self.window.main_menu_btn_img,
                                        anchor="center",
                                        borderwidth=0,
                                        command=self.return_to_menu)
-        self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 + 25, y=550)
+        self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 + 25,
+                                    y=550)
         self.save_button = Button(self.canvas,
                                   image=self.window.save_btn_img,
                                   anchor="center",
                                   borderwidth=0,
                                   command=self.write_bindings)
-        self.save_button.place(x=self.canvas.winfo_reqwidth()/2 - 250-25, y=550)
+        self.save_button.place(x=self.canvas.winfo_reqwidth()/2 - 275,
+                               y=550)
         self.bindings = self.get_bindings()
