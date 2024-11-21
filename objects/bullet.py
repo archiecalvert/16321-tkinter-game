@@ -12,10 +12,13 @@ Description:
 
 
 class Bullet:
+    '''
+    The bullet can be instantiated from anywhere in the world, and
+    will travel from "origin" to "target". The size of the bullet
+    can be changed when instantiated.
+    '''
     BULLET_WIDTH = 5
     BULLET_HEIGHT = 5
-    direction = [0, 0]
-    position = [0, 0]
 
     def normalise(self, x, y):
         '''
@@ -36,6 +39,26 @@ class Bullet:
         if(magnitude == 0):
             return [0, 0]
         return [x/magnitude, y/magnitude]
+
+    def update(self, player_coordinates):
+        '''
+        Updates the screen position of the bullet relative to the world
+        position of the player.
+
+        Args:
+            player_coordinates ([float, float]): the world position of the
+                                                 player which will offset the
+                                                 position of the bullet
+        '''
+        self.position[0] -= self.direction[0]*self.bullet_speed
+        self.position[1] -= self.direction[1]*self.bullet_speed
+        # offsets the position by the players coordinates
+        self.canvas.coords(
+            self.sprite,
+            self.position[0] - player_coordinates[0],
+            self.position[1] - player_coordinates[1],
+            self.position[0] + self.BULLET_WIDTH - player_coordinates[0],
+            self.position[1] + self.BULLET_HEIGHT - player_coordinates[1])
 
     def __init__(
             self, window, canvas, origin, target, speed, size, damage, colour):
@@ -62,6 +85,8 @@ class Bullet:
         self.bullet_speed = speed
         self.ignore_enemies = False
         self.damage = damage
+        self.direction = [0, 0]
+        self.position = [0, 0]
         # calculates a direction vector between "origin" and "target"
         self.direction[0] = origin[0] - target[0]
         self.direction[1] = origin[1] - target[1]
@@ -75,23 +100,3 @@ class Bullet:
                                               0,
                                               0,
                                               fill=colour)
-
-    def update(self, player_coordinates):
-        '''
-        Updates the screen position of the bullet relative to the world
-        position of the player.
-
-        Args:
-            player_coordinates ([float, float]): the world position of the
-                                                 player which will offset the
-                                                 position of the bullet
-        '''
-        self.position[0] -= self.direction[0]*self.bullet_speed
-        self.position[1] -= self.direction[1]*self.bullet_speed
-        # offsets the position by the players coordinates
-        self.canvas.coords(
-            self.sprite,
-            self.position[0] - player_coordinates[0],
-            self.position[1] - player_coordinates[1],
-            self.position[0] + self.BULLET_WIDTH - player_coordinates[0],
-            self.position[1] + self.BULLET_HEIGHT - player_coordinates[1])

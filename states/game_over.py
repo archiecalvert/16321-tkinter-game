@@ -13,6 +13,11 @@ from tkinter import Entry, Label, Button
 
 
 class GameOverMenu:
+    '''
+    Allows for the user to submit their game progress to the
+    leaderboard, but is optional (ie. if they dont enter their name,
+    the game won't be recorded)
+    '''
     def return_to_menu(self):
         '''
         Writes the necessary data to the leaderboard and remove the

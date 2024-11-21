@@ -12,10 +12,13 @@ from objects.bullet import Bullet
 
 
 class Mothership():
+    '''
+    This object is static, and is offset by the players coordinates. Its death
+    logic is handled by the main game, but the data on its current state is
+    held in this class.
+    '''
     WIDTH = 300
     HEIGHT = 100
-    health = 100
-    bullet_delay = 10
 
     def shoot_turret(self, player, speed, size):
         '''
@@ -89,7 +92,7 @@ class Mothership():
         '''
         self.window = window
         self.canvas = canvas
-        self.bullet_delay = self.bullet_delay_store
+        self.bullet_delay = bullet_delay
         self.bullet_delay_store = bullet_delay
         # Places the ship in the middle, and at the top of the screen
         self.coordinates = [(self.window.winfo_reqwidth() - self.WIDTH)/2, 0]

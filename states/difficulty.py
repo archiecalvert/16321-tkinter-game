@@ -8,12 +8,20 @@ Description:
 
     It creates three buttons for selecting the difficulty level, and
     will create a new game object with the respective lives.
+
+    This only makes up part of the games difficulty features, as the
+    game will still get progressively harder the more you play
+    regardless of the selected difficulty
 '''
 
 from tkinter import Button, Label
 
 
 class DifficultyMenu:
+    '''
+    When a button is pressed, it will create a new instance of the
+    MainGame class with the corresponding number of lives.
+    '''
     def destroy(self):
         '''Removes the difficulty menu from the screen'''
         self.easy_button.destroy()

@@ -10,20 +10,15 @@ Description:
     offset every other asset in game.
 '''
 
-import math
-import os
-from objects.bullet import Bullet
-
 
 class Player:
+    '''
+    The player will update itself every single frame in the MainGame
+    class.
+    '''
     MAX_PLAYER_VELOCITY = 10
     PLAYER_WIDTH = 20
     PLAYER_HEIGHT = 20
-    health = 100
-    is_invincible = False
-    # Movement variables
-    velocity = [0, 0]
-    coordinates = [0, 0]
 
     def get_bindings(self):
         '''
@@ -111,6 +106,11 @@ class Player:
         '''
         self.window = window
         self.canvas = canvas
+        self.health = 100
+        self.is_invincible = False
+        # Movement variables
+        self.velocity = [0, 0]
+        self.coordinates = [0, 0]
         self.get_bindings()
         # creates a player rectangle at the center of the screen
         self.sprite = canvas.create_image(self.canvas.winfo_reqwidth()/2,

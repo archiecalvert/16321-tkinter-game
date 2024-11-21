@@ -7,11 +7,19 @@ Description:
     will allow for the user to navigate the game.
 '''
 
-from tkinter import Tk, Canvas, PhotoImage, Label, Button
+from tkinter import Button
 from PIL import Image, ImageTk
 
 
 class MainMenu:
+    '''
+    Will create a page for navigating the game, which are:
+        - Load Save
+        - Start Game
+        - Leaderboard
+        - Bindings
+        - How To
+    '''
     def start_game(self, *args):
         '''
         This function handles the state swap between the main menu

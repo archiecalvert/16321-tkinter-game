@@ -13,16 +13,16 @@ from tkinter import Label, Button, Entry, OptionMenu
 
 
 class BindingsMenu:
-    up = ""
-    down = ""
-    left = ""
-    right = ""
-    shoot = ""
-    valid_keys = ['a', 'b', 'c', 'd', 'e', 'f', 'g',
+    """
+    This class will create it's assets on the main window, and
+    will validate the users inputs based on the lists "VALID_KEYS"
+    and "VALID_MOUSE_BUTTONS".
+    """
+    VALID_KEYS = ['a', 'b', 'c', 'd', 'e', 'f', 'g',
                   'h', 'i', 'j', 'k', 'l', 'm', 'n',
                   'o', 'p', 'q', 'r', 's', 't', 'u',
                   'v', 'w', 'x', 'y', 'z', 'up', 'down', 'left', 'right']
-    valid_mouse_buttons = ["left", "right"]
+    VALID_MOUSE_BUTTONS = ["left", "right"]
 
     def return_to_menu(self):
         '''
@@ -47,11 +47,11 @@ class BindingsMenu:
         them. If valid, it writes them to "bindings.txt"
         '''
         # checks to see if the inputs are all valid
-        if(self.up_entry.get().strip().lower() in self.valid_keys and
-           self.down_entry.get().strip().lower() in self.valid_keys and
-           self.left_entry.get().strip().lower() in self.valid_keys and
-           self.right_entry.get().strip().lower() in self.valid_keys and
-           self.shoot_entry.get().strip().lower() in self.valid_mouse_buttons):
+        if(self.up_entry.get().strip().lower() in self.VALID_KEYS and
+           self.down_entry.get().strip().lower() in self.VALID_KEYS and
+           self.left_entry.get().strip().lower() in self.VALID_KEYS and
+           self.right_entry.get().strip().lower() in self.VALID_KEYS and
+           self.shoot_entry.get().strip().lower() in self.VALID_MOUSE_BUTTONS):
             binding_file = open("data/bindings.txt", "w")
             # Formats and writes the data for the bindings to the binding file
             binding_file.write(f"{self.up_entry.get().strip().lower()}\n")

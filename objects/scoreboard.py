@@ -8,12 +8,15 @@ Description:
     It displays the player health bar on the left, mothership health
     bar on the right, and game data in the middle
 '''
-import math
 from tkinter import Label
-from PIL import Image, ImageTk
 
 
 class Scoreboard:
+    '''
+    When instantiated, the scoreboard will appear at the bottom of the screen
+    above all other assets (except the boss key overlay), and will update
+    itself every frame
+    '''
     HEIGHT = 100
 
     def destroy(self):

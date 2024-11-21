@@ -21,11 +21,30 @@ from objects.scoreboard import Scoreboard
 from states.game_over import GameOverMenu
 from tkinter import Button
 import random
-import os
 import time
 
 
 class MainGame:
+    '''
+    Once instantiated, the "game_loop" function will repeatedly execute
+    until the game ends. This is where all of the game logic is contained.
+
+    The main input methods "handle_keyboard_input" and "handle_mouse_input"
+    are also called here and is binded to the window.
+
+    Cheat Codes:
+        0 - Player Invincibility
+        9 - Slowdown mode (changes FPS to 10)
+        8 - Delete all bullets from the screen
+        7 - Instant Kill
+        6 - Skip Level (Kills all enemies)
+
+    Key Binds:
+        The player inputs can be changed on the main menu, and the other
+        keys are:
+        P - Pause/Unpause the game
+        B - Toggle Boss Key
+    '''
     FPS = 100
     STAR_COUNT = 1000
     player_damage = 10

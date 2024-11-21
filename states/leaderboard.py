@@ -15,7 +15,8 @@ from tkinter import Label, Button
 class Leaderboard:
     '''
     Leaderboard menu which displays the top 10 players games
-    in the "data/leaderboard.txt" file
+    in the "data/leaderboard.txt" file. It makes use of a bubble sort when
+    loading the data, and is sorted based on the scores in descending order.
     '''
     def load_leaderboard_data(self):
         '''

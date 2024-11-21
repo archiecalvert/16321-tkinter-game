@@ -13,7 +13,7 @@ from tkinter import Label, Button
 
 class HowToMenu:
     """
-    Main class for the "How To" menu. It will unload itself when the main
+    Class for the "How To" menu. It will unload itself when the main
     menu button is pressed.
     """
     mothership_content = ("""The main target is the mothership.

@@ -11,18 +11,18 @@ Description:
 '''
 
 import random
-from tkinter import Tk, Canvas, PhotoImage
-from PIL import Image, ImageTk
 from objects.bullet import Bullet
 
 
 class Enemy:
+    '''
+    The number of enemies spawned is equal to the level number, with a
+    maximum cap at 15 enemies. Their acceleration change is random
+    to improve how dynamic their movements are.
+    '''
     MAX_VELOCITY = 10
     WIDTH = 50
     HEIGHT = 50
-    acceleration = [0, 0]
-    velocity = [0, 0]
-    bullet_delay = 10
 
     def normalise(self, x, y):
         '''
@@ -148,6 +148,8 @@ class Enemy:
         self.health = health
         self.player = player
         self.coordinates = origin
+        self.acceleration = [0, 0]
+        self.velocity = [0, 0]
         self.sprite = canvas.create_image(origin[0],
                                           origin[1],
                                           image=self.window.ufo,
