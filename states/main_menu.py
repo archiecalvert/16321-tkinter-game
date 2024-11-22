@@ -9,6 +9,7 @@ Description:
 
 from tkinter import Button
 from PIL import Image, ImageTk
+import random
 
 
 class MainMenu:
@@ -20,6 +21,8 @@ class MainMenu:
         - Bindings
         - How To
     '''
+    STAR_COUNT = 50
+
     def start_game(self, *args):
         '''
         This function handles the state swap between the main menu
@@ -94,6 +97,17 @@ class MainMenu:
         # Makes use of the PIL to resize the image
         self.canvas = canvas
         self.window = window
+        for _ in range(self.STAR_COUNT):
+            x = random.randint(0, self.canvas.winfo_reqwidth())
+            y = random.randint(0, self.canvas.winfo_reqheight())
+            # creates a white oval as a star, and then places it at a random
+            # position (x,y)
+            self.canvas.create_oval(x,
+                                    y,
+                                    x + 5,
+                                    y + 5,
+                                    fill="white")
+
         logo_img = ImageTk.PhotoImage(Image.open("assets/logo.png"))
         canvas.create_image(canvas.winfo_reqwidth()/2,
                             200,
