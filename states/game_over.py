@@ -29,6 +29,15 @@ class GameOverMenu:
         self.remove_assets()
         MainMenu(self.window, self.canvas)
 
+    def return_to_leaderboard(self):
+        '''
+        Loads in the leaderboard and submits the players progress
+        '''
+        self.write_data()
+        from states.leaderboard import Leaderboard
+        self.remove_assets()
+        Leaderboard(self.window, self.canvas)
+
     def write_data(self):
         '''
         Writes the users data to the "leaderboard.txt data file if
@@ -83,6 +92,6 @@ class GameOverMenu:
                               y=200)
         self.continue_button = Button(canvas,
                                       image=self.window.continue_btn_img,
-                                      command=self.return_to_menu)
+                                      command=self.return_to_leaderboard)
         self.continue_button.place(x=self.canvas.winfo_reqwidth()/2 - 125,
                                    y=400)
