@@ -122,9 +122,13 @@ def configure_window():
     canvas.heart_icon_enemy_img = ImageTk.PhotoImage(
         Image.open("assets/hearticonenemy.png").resize((56, 56)))
 
+
 if __name__ == "__main__":
     window = Tk()
-    canvas = Canvas(window, width=WINDOW_WIDTH, height=WINDOW_HEIGHT, bg="black")
+    canvas = Canvas(window,
+                    width=WINDOW_WIDTH,
+                    height=WINDOW_HEIGHT,
+                    bg="black")
     canvas.pack()
     configure_window()
     MainMenu(window, canvas)
