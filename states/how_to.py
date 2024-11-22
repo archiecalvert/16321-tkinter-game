@@ -16,13 +16,13 @@ class HowToMenu:
     Class for the "How To" menu. It will unload itself when the main
     menu button is pressed.
     """
-    mothership_content = ("""The main target is the mothership.
+    MOTHERSHIP_CONTENT = ("""The main target is the mothership.
 It fires the fastest and has the most health!
 To progress to the next level, you need to defeat the ship!""")
-    enemy_content = ("""These are the secondary targets.
+    ENEMY_CONTENT = ("""These are the secondary targets.
 They increase in numbers the more you progress, and
 will follow you around space to shoot you down!""")
-    hint_content = "HINT: if you feel outnumbered, refer back to this hint."
+    HINT_CONTENT = "HINT: if you feel outnumbered, refer back to this hint."
 
     def return_to_menu(self):
         '''
@@ -52,7 +52,7 @@ will follow you around space to shoot you down!""")
                                               image=self.window.how_to_title,
                                               anchor="center")
         # MOTHERSHIP DETAILS
-        self.mothership_text = Label(text=self.mothership_content,
+        self.mothership_text = Label(text=self.MOTHERSHIP_CONTENT,
                                      fg="white",
                                      bg="#202020",
                                      font=("Arial", 20, "bold"),
@@ -65,7 +65,7 @@ will follow you around space to shoot you down!""")
         self.mothership_text.place(x=335,
                                    y=200)
         # ENEMY DETAILS
-        self.enemy_text = Label(text=self.enemy_content,
+        self.enemy_text = Label(text=self.ENEMY_CONTENT,
                                 fg="white",
                                 bg="#202020",
                                 font=("Arial", 20, "bold"),
@@ -84,7 +84,7 @@ will follow you around space to shoot you down!""")
                                        command=self.return_to_menu)
         self.main_menu_button.place(x=self.canvas.winfo_reqwidth()/2 - 125,
                                     y=550)
-        self.hint_text = Label(text=self.hint_content,
+        self.hint_text = Label(text=self.HINT_CONTENT,
                                fg="white",
                                bg="black",
                                font=("Arial", 13, "bold"),
