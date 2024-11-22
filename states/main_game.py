@@ -47,9 +47,9 @@ class MainGame:
     '''
     FPS = 100
     STAR_COUNT = 1000
-    player_damage = 10
+    PLAYER_DAMAGE = 10
     # tracks the original player damage when instant kill is activated
-    player_damage_original = player_damage
+    PLAYER_DAMAGE_ORIGINAL = PLAYER_DAMAGE
 
     def get_mouse_binds(self):
         '''Gets the players mouse bind from "data/bindings.txt".'''
@@ -221,7 +221,7 @@ class MainGame:
                         self.bullets.remove(bullet)
                     except Exception:
                         pass
-                    enemy.health -= self.player_damage
+                    enemy.health -= self.PLAYER_DAMAGE
                     self.score += 100
                     # if the enemys health is negative, it is deleted and
                     # removed from the "enemies" list
@@ -335,10 +335,10 @@ class MainGame:
             self.player.is_invincible = not self.player.is_invincible
         if event.char.lower() == "7":
             # instant kill
-            if self.player_damage == self.player_damage_original:
-                self.player_damage = 100000
+            if self.PLAYER_DAMAGE == self.PLAYER_DAMAGE_ORIGINAL:
+                self.PLAYER_DAMAGE = 100000
             else:
-                self.player_damage = self.player_damage_original
+                self.PLAYER_DAMAGE = self.PLAYER_DAMAGE_ORIGINAL
         if event.char.lower() == "6":
             # kill all enemies
             for enemy in self.enemies:
