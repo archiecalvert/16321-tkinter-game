@@ -103,6 +103,10 @@ class MainGame:
         save_file.write(f"{self.level}, {self.score}, {self.lives}")
         save_file.close()
 
+    def open_save_menu(self):
+        from states.save_menu import SaveMenu
+        SaveMenu(self.window, self.level, self.score, self.lives)
+
     def toggle_pause_graphics(self):
         '''
         Helper function for the pause functionality. It will hide/load the
@@ -123,7 +127,7 @@ class MainGame:
             self.main_menu_button.place(x=self.WINDOW_WIDTH / 2 + 50, y=400)
             self.save_button = Button(self.canvas,
                                       image=self.window.save_btn_img,
-                                      command=self.write_save)
+                                      command=lambda: self.open_save_menu())
             self.save_button.place(x=self.WINDOW_WIDTH / 2 - 300, y=400)
         else:
             if self.pause_title is not None:

@@ -95,6 +95,8 @@ def configure_window():
         Image.open("assets/bindingsbtn.png").resize((125, 45)))
     window.load_save_btn_img = ImageTk.PhotoImage(
         Image.open("assets/loadbtn.png").resize((125, 45)))
+    window.load_save_btn_img_large = ImageTk.PhotoImage(
+        Image.open("assets/loadbtn.png").resize((250, 91)))
 
     # PAUSE MENU
     window.save_btn_img = ImageTk.PhotoImage(

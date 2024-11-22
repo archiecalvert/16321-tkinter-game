@@ -50,6 +50,11 @@ class MainMenu:
         from states.how_to import HowToMenu
         HowToMenu(self.window, self.canvas)
 
+    def open_save_menu(self):
+        self.remove_assets()
+        from states.load_save import LoadSaveMenu
+        LoadSaveMenu(self.window, self.canvas)
+
     def load_save(self, *args):
         '''This function loads a save game from "data/save.txt"'''
         try:
@@ -151,6 +156,6 @@ class MainMenu:
         self.load_save_button = Button(self.canvas,
                                        image=self.window.load_save_btn_img,
                                        borderwidth=0,
-                                       command=self.load_save)
+                                       command=self.open_save_menu)
         self.load_save_button.place(x=self.canvas.winfo_reqwidth()/2 - 325,
                                     y=550)
