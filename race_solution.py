@@ -75,7 +75,16 @@ class Races:#(s)
                 str: The results from the specified race.
         """
         # Your code here
+        drivers = []
+        race_data = []
+        current_race_data = []
+        points = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1, 0]
+        return_string = ""
         def ordinal_suffix(num):
+            '''
+            Returns the ordinal suffix for a number
+                e.g. 1 -> st
+            '''
             if num >= 10 and (str(num)[len(str(num)) - 2:] == "11" or 
                               str(num)[len(str(num)) - 2:] == "12" or 
                               str(num)[len(str(num)) - 2:] == "13"):
@@ -88,70 +97,118 @@ class Races:#(s)
                 return "rd"
             else:
                 return "th"
+        
+        '''Parses the driver data'''
+        lines = drivers_string.split('\n')
+        for line in lines:
+            drivers.append(line.split(','))
+            end = len(drivers) - 1
+            # Line below removes the whitespace at the beginning of the line
+            drivers[end] = [drivers[end][0].strip(), drivers[end][1].strip(), drivers[end][2].strip()]
+
+        '''
+        Parses the driver data
+        race_data = [RACE NO, DRIVER NO, DRIVER NAME, SUM TOTAL, FINISHED?, *RACE DATA]
+        '''
+        lines = results_string.split('\n')
+        # iterates through each entry
+        for line in lines:
+            # seperates the entry for a driver
+            current_entry = line.split(",")
+            data = []
+            for element in current_entry:
+                data.append(element.strip().replace("[", "").replace("]", ""))
+            
+            # Gets the sum of the lap times
+            sum = 0
+            status = "Finished"
+            for i in range(2, len(data)):
+                if(data[i] == "retired" or data[i] == "crashed"):
+                    status = f"{data[i]}:{i - 1}"
+                else:
+                    sum += float(data[i])
+            driver_name = ""
+            # Gets the drivers name
+            for driver in drivers:
+                if driver[0] == data[1]:
+                    driver_name = driver[1]
+            race_data.append([data[0], data[1], driver_name, sum, status])
+            temp = race_data[len(race_data) - 1]
+            # Adds in the individual lap times to the data
+            for i in range(2, len(data)):
+                temp.append(data[i])
+            race_data[len(race_data) - 1] = temp
+            
+        
+        '''
+        Extracts the race data for the current race
+        '''
+        for entry in race_data:
+            # entry[0] = corresponding race number for the race
+            if int(entry[0]) == race_number:
+                current_race_data.append(entry)
                 
-        results_lines = results_string.split('\n')
-        drivers_lines = drivers_string.split('\n')
-        points = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1, 0]
-        results = []
-        drivers_array = []
-        data_dictionary = [{}]
-        for driver in drivers_lines:
-            drivers_array.append(driver.split(","))
-
-
-        for line in results_lines:
-            start_adding = False
-            times_str = ""
-            for i in range(0, len(line)):
-                if line[i] == "[":
-                    start_adding = True
-                if(line[i] == "]"):
-                        start_adding = False
-                if start_adding:
-                    times_str += line[i]     
-            times_array = times_str.replace(" ", "").strip("[").split(",")
-            curr_driver_no = (line.split(",")[1].replace(" ", ""))
-            curr_race_no = int(line.split(",")[0].replace(" ", ""))
-
-            if(curr_race_no == race_number):
-                is_valid = True
-                for time in times_array:
-                    if(time == "crashed" or time == "retired"):
-                        is_valid = False
-                if is_valid:
-                    sum = 0
-                    for time in times_array:
-                        sum += float(time)
-                    results.append([curr_driver_no, sum, 0])
-                else:
-                    results.append([curr_driver_no, -1, 0])                
-
-
-        '''if(len(results) > 0):
-            return_str = f"Results from Race {race_number}:"
-            sorted_array = sorted(results, key=lambda x:x[1])
-            place = 0
-            for item in sorted_array:
-                if item[1] == -1:   #checks the sum time to see if its invalid
-                    item[2] = 0
-                else:
-                    if (place != len(points)):
-                        item[2] = points[place]
-                        place += 1
-
-            for i in range(len(sorted_array)):
-                for driver in drivers_array:
-                    if driver[0] == sorted_array[i][0]:
-                        sorted_array[i][0] = driver[1]
-            
-            print(sorted_array)
-            return return_str
-            
         
-            
+        '''
+        Sorts the race data based on the sum total
+        Also adds the number of points achieved into the last index
+        '''
+        data_finished = []
+        data_dnf = []
+        for i in range(len(current_race_data)):
+            # checks to see if the current racer finished the race
+            if not("retired" in current_race_data[i][4] or "crashed" in current_race_data[i][4]):
+                data_finished.append(current_race_data[i])
+            else:
+                data_dnf.append(current_race_data[i])
+        # sorts the data of the racers who finished all laps
+        finished_sorted_array = sorted(data_finished, key=lambda x:x[3])
+        
+        # sorts the data of the racers who didnt finish all laps
+        data_dnf = sorted(data_dnf, key=lambda x:x[4].split(":")[1], reverse=True)
+        dnf_dict = {}
+        # adds the crashes/retires to a dictionary where the key is the lap in question
+        for item in data_dnf:
+            # checks to see if a key for the lap exists
+            if dnf_dict.get(item[4].split(":")[1]) == None:
+                dnf_dict[item[4].split(":")[1]] = [item]
+            else:
+                # if it does, it will add to the list
+                temp = dnf_dict.get(item[4].split(":")[1])
+                temp.append(item)
+                dnf_dict[item[4].split(":")[1]] = temp
+        
+        for key in dnf_dict:
+            if(key == "1"):
+                # will sort the entries alphabetically
+                dnf_dict["1"] = sorted(dnf_dict["1"], key=lambda x:x[2].lower())
+            else:
+                # sorts the entries numerically on the sum of their laptime
+                dnf_dict[key] = sorted(dnf_dict[key], key=lambda x:x[3])
+                
+        
+        position = 0
+        for i in range(len(finished_sorted_array)):
+            if(points[position] != 0):
+                finished_sorted_array[i].append(points[position])
+                position += 1
+            else:
+                finished_sorted_array[i].append(0)
+        final_position = 1
+        if len(current_race_data) == 0:
+            return_string = "No Results Available for Race " + str(race_number)
+            return return_string
         else:
-            return "No Results Available for Race " + str(race_number)'''
-        
+            return_string = f"Results from Race {race_number}: "
+            for item in finished_sorted_array:
+                return_string += f"{str(final_position) + ordinal_suffix(final_position)} {item[2]} {item[len(item) - 1]}pts, "
+                final_position += 1
+            for key in dnf_dict:
+                for item in dnf_dict[key]:
+                    return_string += f"{str(final_position) + ordinal_suffix(final_position)} {item[2]} 0pts, "
+                    final_position += 1
+            return_string = return_string[:len(return_string) - 2]
+            return return_string
         pass
 
     def driver_in_race_result(self, results_string, drivers_string, race_number, driver_number):#(s)
@@ -171,7 +228,87 @@ class Races:#(s)
         """
 
         # Your code here
+        drivers = []
+        race_data = []
+        current_race_data = []
+        '''Parses the driver data'''
+        lines = drivers_string.split('\n')
+        for line in lines:
+            drivers.append(line.split(','))
+            end = len(drivers) - 1
+            # Line below removes the whitespace at the beginning of the line
+            drivers[end] = [drivers[end][0].strip(), drivers[end][1].strip(), drivers[end][2].strip()]
 
+        '''
+        Parses the driver data
+        race_data = [RACE NO, DRIVER NO, DRIVER NAME, SUM TOTAL, FINISHED?, *RACE DATA]
+        '''
+        lines = results_string.split('\n')
+        # iterates through each entry
+        for line in lines:
+            # seperates the entry for a driver
+            current_entry = line.split(",")
+            data = []
+            for element in current_entry:
+                data.append(element.strip().replace("[", "").replace("]", ""))
+            
+            # Gets the sum of the lap times
+            sum = 0
+            status = "Finished"
+            for i in range(2, len(data)):
+                if(data[i] == "retired" or data[i] == "crashed"):
+                    status = f"{data[i]}:{i - 1}"
+                else:
+                    sum += float(data[i])
+            driver_name = ""
+            # Gets the drivers name
+            for driver in drivers:
+                if driver[0] == data[1]:
+                    driver_name = driver[1]
+            race_data.append([data[0], data[1], driver_name, sum, status])
+            temp = race_data[len(race_data) - 1]
+            # Adds in the individual lap times to the data
+            for i in range(2, len(data)):
+                temp.append(data[i])
+            race_data[len(race_data) - 1] = temp
+            
+        '''
+        Extracts the race data for the current race
+        '''
+        for entry in race_data:
+            # entry[0] = corresponding race number for the race
+            if int(entry[0]) == race_number:
+                current_race_data.append(entry)
+        # [print(element) for element in current_race_data]
+        if len(current_race_data) == 0:
+            return "No Results Available for Race " + str(race_number)
+        else:
+            driver_data = None
+            for item in current_race_data:
+                if item[1] == str(driver_number):
+                    driver_data = item
+            if driver_data is None:
+                return f"No Results Available for Driver {str(driver_number)}, Race {str(race_number)}"
+            
+            # gets the team that the driver belongs to
+            team = ""
+            for driver in drivers:
+                if str(driver[0]) == str(driver_number):
+                    team = driver[2]
+            
+            # gets the status of the driver (e.g retired, crashed, or neither)
+            status = ""
+            if driver_data[len(driver_data) - 1] == "retired":
+                status = "Retired"
+            elif driver_data[len(driver_data) - 1] == "crashed":
+                status = "Crashed"
+            if status != "":
+                return f"Results for Driver {str(driver_number)}, Race {str(race_number)}: {driver_data[2]}, {team}, {status}"
+            else:
+                # if the driver completes all laps
+                minutes = int(driver_data[3] // 60)
+                seconds = round(driver_data[3] - (minutes * 60))
+                return f"Results for Driver {str(driver_number)}, Race {str(race_number)}: {driver_data[2]}, {team}, {minutes}mins {seconds}secs"
         pass
 
     def average_lap_times(self, results_string, drivers_string, race_number, driver_number):#(s)
@@ -222,7 +359,9 @@ if __name__ == '__main__':
     task_2 = my_instance.read_drivers()
     # print(task_2)
 
-    task_3 = my_instance.individual_race_result(task_1, task_2, 1)
-    print(task_3)
+    task_3 = my_instance.individual_race_result(task_1, task_2, 2)
+    # print(task_3)
 
+    task_4 = my_instance.driver_in_race_result(task_1, task_2, 1, 12)
+    print(task_4)
     pass
