@@ -40,7 +40,6 @@ class Races:#(s)
             results_string += line
         file.close()
         return results_string
-        pass
 
     def read_drivers(self):#(s)
         """
@@ -57,7 +56,6 @@ class Races:#(s)
             results_string += line
         file.close()
         return results_string
-        pass
 
     def individual_race_result(self, results_string, drivers_string, race_number):#(s)
         """
@@ -207,9 +205,8 @@ class Races:#(s)
                 for item in dnf_dict[key]:
                     return_string += f"{str(final_position) + ordinal_suffix(final_position)} {item[2]} 0pts, "
                     final_position += 1
-            return_string = return_string[:len(return_string) - 2]
+            return_string = return_string[:len(return_string) - 2].strip()
             return return_string
-        pass
 
     def driver_in_race_result(self, results_string, drivers_string, race_number, driver_number):#(s)
         """
@@ -312,7 +309,6 @@ class Races:#(s)
                 minutes = int(driver_data[3] // 60)
                 seconds = round(driver_data[3] - (minutes * 60))
                 return f"Results for Driver {str(driver_number)}, Race {str(race_number)}: {driver_data[2]}, {team}, {minutes}mins {seconds}secs"
-        pass
 
     def average_lap_times(self, results_string, drivers_string, race_number, driver_number):#(s)
         """
@@ -391,7 +387,7 @@ class Races:#(s)
                     sum += entry[3]
             
             average_lap_time = sum / num_of_laps
-            return round(average_lap_time, 2)
+            return float(round(average_lap_time, 2))
         
         else:
             # when looking at a specific race
@@ -408,8 +404,7 @@ class Races:#(s)
                     # extra needed as the last lap of their race shouldn't be counted
                     count = len(current_race_data) - 6
                 average_lap_time = float(current_race_data[3] / count)
-                return round(average_lap_time, 2)
-        pass
+                return float(round(average_lap_time, 2))
 
     def overall_table(self, results_string, drivers_string):#(s)
         """
@@ -568,8 +563,7 @@ class Races:#(s)
             for element in points_dict[point]:
                 result_str += f"{str(position)}{ordinal_suffix(position)} {element[0]} {race_team_dict[element[0]]} {str(element[1])}pts, "
                 position += 1             
-        return result_str[:len(result_str) - 2]
-        pass 
+        return result_str[:len(result_str) - 2].strip()
                 
                 
 if __name__ == '__main__':
@@ -596,5 +590,3 @@ if __name__ == '__main__':
     
     task_6 = my_instance.overall_table(task_1, task_2)
     print(task_6)
-    pass
-    pass
