@@ -573,8 +573,6 @@ class Races:#(s)
                 
                 
 if __name__ == '__main__':
-    import os
-    os.system('cls')
     race_num = 0
     driver_num = 7
     # You can place any ad-hoc testing here
