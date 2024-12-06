@@ -402,7 +402,7 @@ class Races:#(s)
             if current_race_data[3] == 0:
                 return "No Average Lap Time Available"
             else:
-                if current_race_data[5] == "Finished":
+                if current_race_data[4] == "Finished":
                     count = len(current_race_data) - 5
                 else:
                     # extra needed as the last lap of their race shouldn't be counted
@@ -480,81 +480,98 @@ class Races:#(s)
                 temp.append(entry)
                 race_dictionary[entry[0]] = temp
 
-        driver_dictionary = {}
         # data = [points, *positions]
-        
+        results_of_all = []
         for race in race_dictionary:
-            '''
-            Sorts the race data based on the sum total
-            Also adds the number of points achieved into the last index
-            '''
-            data_finished = []
-            data_dnf = []
-            current_race_data = race_dictionary[race]
-            for i in range(len(current_race_data)):
-                # checks to see if the current racer finished the race
-                if not("retired" in current_race_data[i][4] or "crashed" in current_race_data[i][4]):
-                    data_finished.append(current_race_data[i])
-                else:
-                    data_dnf.append(current_race_data[i])
-            # sorts the data of the racers who finished all laps
-            finished_sorted_array = sorted(data_finished, key=lambda x:x[3])
-            
-            # sorts the data of the racers who didnt finish all laps
-            data_dnf = sorted(data_dnf, key=lambda x:x[4].split(":")[1], reverse=True)
-            dnf_dict = {}
-            # adds the crashes/retires to a dictionary where the key is the lap in question
-            for item in data_dnf:
-                # checks to see if a key for the lap exists
-                if dnf_dict.get(item[4].split(":")[1]) == None:
-                    dnf_dict[item[4].split(":")[1]] = [item]
-                else:
-                    # if it does, it will add to the list
-                    temp = dnf_dict.get(item[4].split(":")[1])
-                    temp.append(item)
-                    dnf_dict[item[4].split(":")[1]] = temp
-            
-            for key in dnf_dict:
-                if(key == "1"):
-                    # will sort the entries alphabetically
-                    dnf_dict["1"] = sorted(dnf_dict["1"], key=lambda x:x[2].lower())
-                else:
-                    # sorts the entries numerically on the sum of their laptime
-                    dnf_dict[key] = sorted(dnf_dict[key], key=lambda x:x[3])
-                
-            
-            position = 0
-            for i in range(len(finished_sorted_array)):
-                if(points[position] != 0):
-                    finished_sorted_array[i].append(points[position])
-                    position += 1
-                else:
-                    finished_sorted_array[i].append(0)
-            position = 0
-            for driver in finished_sorted_array:
-                position += 1
-                data = [int(driver[len(driver) - 1]), int(position)]
-                if driver_dictionary.get(driver[2]) == None:
-                    driver_dictionary[driver[2]] = data
-                else:
-                    temp = driver_dictionary.get(driver[2])
-                    temp.append(int(position))
-                    driver_dictionary[driver[2]] = temp
-                    driver_dictionary[driver[2]][0] = temp[0] + data[0]
-            for key in dnf_dict:
-                for item in dnf_dict[key]:
-                    position += 1
-                    data = [0, int(position)]
-                    if driver_dictionary.get(item[2]) == None:
-                        driver_dictionary[item[2]] = data
-                    else:
-                        temp = driver_dictionary.get(item[2])
-                        temp.append(int(position))
-                        driver_dictionary[item[2]] = temp
-                        driver_dictionary[item[2]][0] = temp[0] + data[0]
-                    
-        print(driver_dictionary.keys())
+            data = self.individual_race_result(results_string, drivers_string, int(race))
+            separated = data.split(",")
+            for i in separated:
+                data2 = i.split(" ")
+                extracted = (data2[len(data2) - 4:])
+                extracted[0] = extracted[0].replace("st", "").replace("nd", "").replace("rd", "").replace("th", "")
+                extracted[3] = extracted[3].replace("pts", "")
+                results_of_all.append([int(extracted[0]), f"{extracted[1]} {extracted[2]}", int(extracted[3])])
+        final_results = []
+        for result in results_of_all:
+            in_results = False
+            for entry in final_results:
+                if result[1] == entry[0]:
+                    in_results = True
+            if not in_results:
+                final_results.append([result[1], result[2], result[0]])
+            else:
+                for i in range(len(final_results)):
+                    if result[1] == final_results[i][0]:
+                        final_results[i][1] += result[2]
+                        final_results[i].append(result[0])
+        final_results.sort(key=lambda x: x[1], reverse=True)
         
+        # creates a dictionary where the position of the racer is recorded
+        # key = DRIVER NAME
+        # value = [*position data]
+        freq_dict = {}
+        for result in final_results:
+            freq_dict[result[0]] = [0] * len(final_results)
+            for element in result[2:]:
+                if element in freq_dict[result[0]]:
+                    freq_dict[result[0]][element - 1] = freq_dict[result[0]][element - 1] + 1
+                else:
+                    freq_dict[result[0]][element - 1] = 1
+
+        # sorts the results in ascending position order
+        for result in final_results:
+            temp = result[2:]
+            temp.sort(key=lambda x: x)
+            result[2:] = temp
+        # puts the points into a dictionary
+        points_dict = {}
+        for result in final_results:
+            if points_dict.get(result[1]) == None:
+                points_dict[result[1]] = [result]
+            else:
+                temp = points_dict[result[1]]
+                temp.append(result)
+                points_dict[result[1]] = temp
+        for points in points_dict:
+            # sorts based on points going through the list
+            # if there is still conflict, it then sorts alphabetically
+            points_dict[points].sort(key=lambda x: ([x[element + 2] for element in range(len(x) - 2)], x[0]))
+
+        race_team_dict = {}
+        lines = drivers_string.split('\n')
+        
+        def ordinal_suffix(num):
+            '''
+            Returns the ordinal suffix for a number
+                e.g. 1 -> st
+            '''
+            if num >= 10 and (str(num)[len(str(num)) - 2:] == "11" or 
+                              str(num)[len(str(num)) - 2:] == "12" or 
+                              str(num)[len(str(num)) - 2:] == "13"):
+                return "th"
+            elif str(num)[len(str(num)) - 1] == "1":
+                return "st"
+            elif str(num)[len(str(num)) - 1] == "2":
+                return "nd"
+            elif str(num)[len(str(num)) - 1] == "3":
+                return "rd"
+            else:
+                return "th"
+        
+        for line in lines:
+            data = line.split(",")
+            data = [element.strip() for element in data]
+            race_team_dict[data[1]] = data[2]
+        result_str = "Overall Results: "
+        position = 1
+        for point in points_dict:
+            for element in points_dict[point]:
+                result_str += f"{str(position)}{ordinal_suffix(position)} {element[0]} {race_team_dict[element[0]]} {str(element[1])}pts, "
+                position += 1             
+        return result_str[:len(result_str) - 2]
+        pass 
+                
+                
 if __name__ == '__main__':
     import os
     os.system('cls')
@@ -563,22 +580,23 @@ if __name__ == '__main__':
     # You can place any ad-hoc testing here
     my_instance = Races()
     task_1 = my_instance.read_results()
-    # print(task_1)
+    print(task_1)
 
     task_2 = my_instance.read_drivers()
-    #print(task_2)
+    print(task_2)
 
     task_3 = my_instance.individual_race_result(task_1, task_2, 1)
     print(task_3)
     task_3 = my_instance.individual_race_result(task_1, task_2, 2)
     print(task_3)
 
-    task_4 = my_instance.driver_in_race_result(task_1, task_2, 1, 12)
-    # print(task_4)
+    task_4 = my_instance.driver_in_race_result(task_1, task_2, race_num, driver_num)
+    print(task_4)
     
     task_5 = my_instance.average_lap_times(task_1, task_2, race_num, driver_num)
-    # print(task_5)
+    print(task_5)
     
     task_6 = my_instance.overall_table(task_1, task_2)
     print(task_6)
+    pass
     pass
